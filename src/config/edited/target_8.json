@@ -1,0 +1,23 @@
+{
+  "model": "models/f4b5edae40c7144a9d37545eca0334939d6b559e7fdc6bc71ef3a8940d81a73a.glb",
+  "th": {
+    "name": "ดอกลอย (Dok Loi)",
+    "title": "ดอกลอย (Dok Loi)",
+    "story": "คืนหนึ่ง แสงจันทร์ส่องกระทบกลีบสีทอง ลวดลายดอกไม้เริ่มสั่นไหวก่อนหลุดออกจากผนังลอยขึ้นกลางอากาศ ใจกลางดอกปรากฏใบหน้าสีแดงพร้อมดวงตายิ้มแย้ม ดอกลอยออกเดินทางสร้างรอยยิ้มและเตือนใจผู้คนว่า 'ดอกไม้เล็ก ๆ ก็ทำให้คนหยุดมองได้'",
+    "concept": "ภูตแฟรี่แห่งรอยยิ้มและแสงคำ ถือกำเนิดจากประกายแสงบนลวดลายคำพรรณพฤกษา ใบหน้ากลมสดใส ล่องลอยกลางอากาศโดยใช้กลีบดอกโบกไหวแทนปีก ทุกครั้งที่หมุนตัวจะทิ้งละอองแสงสีทองไว้เป็นทาง",
+    "inspiration": "• ดอกไม้ลอยในลายคำ: ดอกไม้ดอกเล็ก ๆ ที่มักประดับแทรกอยู่ตามช่องว่างของลวดลายใหญ่\n• รอยยิ้มและมิตรภาพ: สื่อถึงความสุขใจที่เกิดขึ้นจากการได้ชื่นชมสิ่งเล็ก ๆ",
+    "colorMeaning": "• สีแดงสด: สื่อถึงความสดใสร่าเริง พลังบวก และความอบอุ่นใจ\n• สีทองสว่าง: แสงแห่งความสุข ความมีชีวิตชีวา และคุณค่าความประณีตของศิลปะ"
+  },
+  "en": {
+    "name": "Dok Loi",
+    "title": "Dok Loi",
+    "story": "Detached from temple walls into mid-air, spreading sparkles of joy and smiles wherever it wanders.",
+    "concept": "A cheerful miniature fairy of smiling floral light, reminding everyone that small flowers bring great delight.",
+    "inspiration": "Floating floral filler motifs in Lanna gold stencil art.",
+    "colorMeaning": "• Bright Red: Joyful energy\n• Gold: Luminous cheerfulness"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

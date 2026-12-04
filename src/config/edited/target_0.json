@@ -1,0 +1,23 @@
+{
+  "model": "models/81e1ed05d91532f97ff1c3c727b626cbcd31a0168f556768ebd94dc529fde289.glb",
+  "th": {
+    "name": "โบ้ตั๋น (Botan)",
+    "title": "โบ้ตั๋น (Botan)",
+    "story": "ในวิหารโบราณล้านนา เมื่อแสงตะวันกระทบลวดลายคำบนผนัง 'โบ้ตั๋น' จะปรากฏกายเพื่อปกป้องมรดกทางวัฒนธรรม แม้จะเปี่ยมด้วยพลังแห่งผู้พิทักษ์ โบ้ตั๋นกลับมีจิตใจอ่อนโยน เป็นสัญลักษณ์แห่งความหวัง ความสำเร็จ และแรงบันดาลใจ ถ่ายทอดความงดงามของศิลปะล้านนาสู่โลกดิจิทัลร่วมสมัย",
+    "concept": "ได้รับแรงบันดาลใจจากลวดลายคำล้านนาพฤกษา ที่ถูกลดทอน (Simplification) ให้กลายเป็นตัวละครในรูปแบบ Chibi รวมถึงการใช้หลักการมองภาพ Pareidolia (พาเรโดเลีย) นำรูปทรงลวดลายคำของดอกไม้ กลีบดอก ใบไม้ และเส้นสาย มาตีความใหม่เป็นภูตแฟรี่ร่วมสมัย",
+    "inspiration": "ผสมผสานความเชื่อและศิลปกรรมล้านนา:\n• ดอกโบตั๋น: ราชาแห่งมวลดอกไม้ สื่อถึงความมั่งคั่ง เกียรติยศ และความเจริญรุ่งเรือง\n• สิงห์โต: สัญลักษณ์ของผู้พิทักษ์ พลัง ความกล้าหาญ และการคุ้มครองสิ่งศักดิ์สิทธิ์\n• ภูตแฟรี่ (Fairy): ตัวแทนของธรรมชาติ เวทมนตร์ และความบริสุทธิ์\n• ลวดลายคำล้านนา: ลายพรรณพฤกษา สื่อถึงความศรัทธา ภูมิปัญญา และอัตลักษณ์วัฒนธรรม",
+    "colorMeaning": "• สีแดง: สีหลัก สื่อถึงพลังชีวิต ความกล้าหาญ ความเป็นสิริมงคล และความเจริญรุ่งเรือง\n• สีทอง: สื่อถึงพุทธศิลป์ล้านนา ความศักดิ์สิทธิ์ ความมั่งคั่ง เกียรติยศ และแสงแห่งปัญญา\n• สีชมพู: เชื่อมโยงกับดอกโบตั๋น สื่อถึงความอ่อนโยน เมตตา ความรัก และความหวัง\n• สีเหลืองอ่อน: แสงแห่งธรรมชาติ ความอุดมสมบูรณ์ และการเริ่มต้นใหม่"
+  },
+  "en": {
+    "name": "Botan",
+    "title": "Botan",
+    "story": "When daylight shines upon the ancient temple gold patterns, Botan awakens to protect Lanna cultural heritage and inspire modern creative minds.",
+    "concept": "Inspired by Lanna botanical motifs simplified into a Chibi character, utilizing Pareidolia to transform golden floral patterns into a contemporary fairy guardian.",
+    "inspiration": "Peony flower (wealth & nobility), Guardian Lion (courage & protection), and Lanna sacred gold patterns.",
+    "colorMeaning": "• Red: Life energy & auspicious blessing\n• Gold: Lanna sacred art & wisdom\n• Pink: Gentleness & peony grace\n• Pale Yellow: Light of nature & new beginnings"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

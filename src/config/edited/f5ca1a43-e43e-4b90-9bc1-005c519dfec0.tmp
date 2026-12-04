@@ -1,0 +1,23 @@
+{
+  "model": "models/c121aa0336702298416e52a971f5ae6d7195bf6436ed4609997e06b603f22fba.glb",
+  "th": {
+    "name": "บินคำ (Bin Kham)",
+    "title": "บินคำ (Bin Kham)",
+    "story": "ในเรื่องเล่า เชื่อกันว่าหากใครได้เห็นบินคำลอยผ่าน แสดงว่าความหวังของคนนั้นยังไม่เลือนหาย เมื่อมันหยุดกระพือปีกอยู่ใกล้ลวดลายใด ลวดลายนั้นกำลังมีเรื่องราวและประวัติศาสตร์รอให้ผู้คนค้นพบและนำกลับมาเล่าใหม่อีกครั้ง",
+    "concept": "ภูตแฟรี่ปลากระเบนผู้พัดพาความหวัง แหวกว่ายในกระแสแสงแห่งท้องฟ้ายามค่ำคืน เป็นตัวแทนของการส่งต่อกำลังใจและการค้นพบเรื่องราวที่ซ่อนอยู่ในลวดลาย",
+    "inspiration": "• ปลากระเบนราหู: การเคลื่อนไหวที่นุ่มนวล พลิ้วไหว ดั่งบินอยู่บนอากาศ\n• ลายกนกก้านขดล้านนา: นำมาออกแบบเป็นปีกและหางที่เรียวยาว สง่างาม\n• ประกายแสงดาว: ละอองแสงทองที่ทิ้งไว้ตามเส้นทางการว่ายน้ำ",
+    "colorMeaning": "• สีน้ำเงินเข้มคราม: สื่อถึงความลึกลับ ท้องฟ้ายามค่ำคืน ความสงบ และความลึกซึ้งของปัญญา\n• สีทองประกาย: สื่อถึงประกายความหวัง แสงสว่างนำทาง และคุณค่ามรดกลายคำ\n• สีขาวนวล: ความนุ่มนวล พลิ้วไหว และความจริงใจ"
+  },
+  "en": {
+    "name": "Bin Kham",
+    "title": "Bin Kham",
+    "story": "Seeing Bin Kham glide by reminds wanderers that hope remains alive, illuminating forgotten artistic treasures.",
+    "concept": "A manta ray fairy gliding through nocturnal sky currents, bearing hope and uncovered memories.",
+    "inspiration": "Manta ray elegance and Kanok vine curves.",
+    "colorMeaning": "• Deep Indigo: Mystery & night sky\n• Gold: Guiding hope\n• Soft White: Sincerity"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

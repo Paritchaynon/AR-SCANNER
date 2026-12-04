@@ -4,39 +4,11 @@ import { Globe, Scan, X, Maximize2, RotateCcw, Sparkles } from 'lucide-react';
 import './guardianField';
 import 'mind-ar/dist/mindar-image-aframe.prod.js';
 import './App.css';
-import { targetsConfig } from './config/targetsConfig';
+import { targetsConfig, scanTargets } from './config/targetsConfig';
 import IntroBookModal from './components/IntroBookModal';
 import CharacterDetailModal from './components/CharacterDetailModal';
 import cardFrameImg from './assets/hud/card-frame.png';
 import linesImg from './assets/hud/lines.png';
-
-// Import character image assets
-import img1 from './assets/image1.jpeg';
-import img2 from './assets/image2.jpeg';
-import img3 from './assets/image3.jpeg';
-import img4 from './assets/image4.jpeg';
-import img5 from './assets/image5.png';
-import img6 from './assets/image6.jpeg';
-import img7 from './assets/image7.jpeg';
-import img8 from './assets/image8.jpeg';
-import img9 from './assets/image9.jpeg';
-import img10 from './assets/image10.jpeg';
-import img11 from './assets/image11.jpeg';
-import img12 from './assets/image12.jpeg';
-
-const imageMap = {
-  target_0: img1,
-  target_1: img2,
-  target_2: img4,
-  target_3: img5,
-  target_4: img6,
-  target_5: img7,
-  target_6: img9,
-  target_7: img10,
-  target_8: img11,
-  target_9: img8,
-  target_10: img12
-};
 
 const motes = Array.from({ length: 32 }, (_, i) => {
   const angle = i * 2.4;
@@ -64,12 +36,13 @@ function projectedOrigin(anchor, stage) {
   };
 }
 
-function App() {
+function App({ simulation = false }) {
+  const anchors = simulation ? targetsConfig : scanTargets;
   const { t, i18n } = useTranslation();
   
   // App Intro Modal State
-  const [showIntroModal, setShowIntroModal] = useState(true);
-  const [hasStartedApp, setHasStartedApp] = useState(false);
+  const [showIntroModal, setShowIntroModal] = useState(!simulation);
+  const [hasStartedApp, setHasStartedApp] = useState(simulation);
 
   // States to manage the AR scan & hologram particle flow
   const [isTracking, setIsTracking] = useState(false);
@@ -101,6 +74,12 @@ function App() {
 
   const handleCloseCharacterModal = () => {
     setShowCharacterModal(false);
+    setArEffectTargetId(null);
+    if (simulation && activeTarget?.id) {
+      targetRefs.current
+        .find(el => el?.dataset.previewTarget === activeTarget.id)
+        ?.dispatchEvent(new Event('targetLost'));
+    }
     detectionLocked.current = false;
   };
 
@@ -113,7 +92,7 @@ function App() {
     if (!hasStartedApp) return;
     const cleanups = targetRefs.current.flatMap((el, index) => {
       if (!el) return [];
-      const target = targetsConfig[index];
+      const target = anchors[index];
       let lastOrigin = null;
       function found() {
         if (document.hidden) return;
@@ -121,7 +100,7 @@ function App() {
         if (detectionLocked.current) return;
         detectionLocked.current = true;
         lastOrigin = null;
-        setActiveTarget({ ...target.data, id: target.id, image: imageMap[target.id] || target.data?.image });
+        setActiveTarget({ ...target.data, id: target.id, image: target.data.image });
         setArEffectTargetId(target.id);
         revealTimer.current = setTimeout(() => {
           setCaptureOrigin(projectedOrigin(el, captureStage.current) || lastOrigin || {});
@@ -143,7 +122,7 @@ function App() {
       cleanups.forEach(cleanup => cleanup());
       clearTimeout(revealTimer.current);
     };
-  }, [hasStartedApp]);
+  }, [hasStartedApp, anchors]);
 
   useEffect(() => {
     if (!captureOrigin) return;
@@ -157,6 +136,7 @@ function App() {
   }, [captureOrigin]);
 
   useEffect(() => {
+    if (simulation) return;
     const el = scene.current;
     let ready = false;
     let suspended = false;
@@ -206,7 +186,7 @@ function App() {
       window.removeEventListener('pagehide', suspend);
       window.removeEventListener('pageshow', resume);
     };
-  }, []);
+  }, [simulation]);
 
   // Gyroscope / Pointer tracking for subtle line motion
   useEffect(() => {
@@ -296,20 +276,6 @@ function App() {
           </div>
         </header>
 
-        {/* Viewfinder scanning state */}
-        {(
-          <div className="scanning-wrapper" aria-hidden={showCharacterModal || !!arEffectTargetId}>
-            <div className="scan-viewfinder">
-              <div className="corner top-left"></div>
-              <div className="corner top-right"></div>
-              <div className="corner bottom-left"></div>
-              <div className="corner bottom-right"></div>
-              <div className="scan-laser"></div>
-            </div>
-            <p className="scan-instruction-text">{t('scanInstruction')}</p>
-          </div>
-        )}
-
         {arEffectTargetId && (
           <div className="hologram-scan-stage" ref={captureStage} style={captureOrigin || undefined}>
             {captureOrigin ? <>
@@ -324,6 +290,20 @@ function App() {
         )}
       </div>
 
+      {/* Center the scanner against the app viewport, independent of safe-area padding. */}
+      <div className="scan-layer">
+        <div className="scanning-wrapper" aria-hidden={showCharacterModal || !!arEffectTargetId}>
+          <div className="scan-viewfinder">
+            <div className="corner top-left"></div>
+            <div className="corner top-right"></div>
+            <div className="corner bottom-left"></div>
+            <div className="corner bottom-right"></div>
+            <div className="scan-laser"></div>
+          </div>
+          <p className="scan-instruction-text">{t('scanInstruction')}</p>
+        </div>
+      </div>
+
       {/* Character Detail Modal (Rich info: Name, Concept, Inspiration, Story, Colors) */}
       {showCharacterModal && activeTarget && (
         <CharacterDetailModal 
@@ -335,7 +315,7 @@ function App() {
       {/* AR Scene with Multi-target Support & 2D Hologram in 3D space */}
       <div className="ar-container">
         <a-scene ref={scene}
-          mindar-image={`imageTargetSrc: ${import.meta.env.BASE_URL}targets.mind; autoStart: true; uiLoading: no; uiScanning: no`}
+          mindar-image={simulation ? undefined : `imageTargetSrc: ${import.meta.env.BASE_URL}scanner-targets.mind; autoStart: true; uiLoading: no; uiScanning: no`}
           color-space="sRGB"
           renderer="colorManagement: true, physicallyCorrectLights"
           vr-mode-ui="enabled: false"
@@ -347,18 +327,20 @@ function App() {
               <img 
                 key={`asset-${t.id}`} 
                 id={`img-${t.id}`} 
-                src={imageMap[t.id] || t.data?.image} 
+                src={t.data.image}
                 crossOrigin="anonymous" 
               />
             ))}
           </a-assets>
 
-          <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+          <a-camera wasd-controls="enabled: false" position="0 0 0" look-controls="enabled: false"></a-camera>
 
-          {targetsConfig.map((target, idx) => (
+          {anchors.map((target, idx) => (
             <a-entity 
-              key={target.id}
-              mindar-image-target={`targetIndex: ${target.index}`} 
+              key={target.scanIndex ?? target.id}
+              data-preview-target={simulation ? target.id : undefined}
+              position={simulation ? "0 0 -2" : undefined}
+              mindar-image-target={simulation ? undefined : `targetIndex: ${target.scanIndex}`}
               ref={el => targetRefs.current[idx] = el}
             >
               {arEffectTargetId === target.id && <a-entity guardian-field={captureOrigin ? "capturing: true" : "capturing: false"} />}

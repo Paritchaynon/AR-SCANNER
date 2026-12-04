@@ -1,0 +1,23 @@
+{
+  "model": "models/1e6f6b56dbc5b203611497f8a1e598ad82d2268c59e4fe1efca8ab2b3165e184.glb",
+  "th": {
+    "name": "พรายรวงคำ (Phrai Ruang Kham)",
+    "title": "พรายรวงคำ (Phrai Ruang Kham)",
+    "story": "หยดน้ำจากสายธารแห่งแสงตกลงกลางพุ่มลายสีทอง ก่อกำเนิดเป็นภูตน้อยลอยละล่อง ลืมตาขึ้นพร้อมแสงสีเขียวอ่อน พรายรวงคำไม่มีปีกแต่หุบและแผ่ร่มศีรษะลอยไปตามมุมสูงและพื้นที่เงียบสงบ เพื่อช่วยให้ผู้คนมองเห็นคุณค่าของสิ่งเล็ก ๆ ด้วยความใส่ใจ",
+    "concept": "ภูตแฟรี่แมงกะพรุนแห่งสายธารลวดลาย ผสานโครงสร้างลายพุ่มข้าวบิณฑ์ก้านแย่งเข้ากับจังหวะเคลื่อนไหวของแมงกะพรุน ดูแลสายธารความทรงจำและพาลวดลายที่ถูกมองผ่านให้กลับมามีชีวิต",
+    "inspiration": "• ลายพุ่มข้าวบิณฑ์ก้านแย่ง + แมงกะพรุน: ศีรษะแผ่โค้งคล้ายร่ม สายหนวดยาวพลิ้วไหวดั่งเส้นลายคำที่แตกปลายอย่างอ่อนช้อย\n• สายธารแห่งแสง: สายธารที่ไหลผ่านเส้นก้านลายคำในโลกจินตนาการ",
+    "colorMeaning": "• สีชมพูและม่วง: สื่อถึงความอ่อนโยน จินตนาการ และพลังลึกลับของภูตแฟรี่\n• สีทอง: สื่อถึงความงดงามของลายคำ คุณค่า และภูมิปัญญาล้านนา\n• สีเขียว (ดวงตา): สื่อถึงพลังชีวิต ธรรมชาติ และการเจริญเติบโต"
+  },
+  "en": {
+    "name": "Phrai Ruangkham",
+    "title": "Phrai Ruangkham",
+    "story": "Gathering faint sparks from high corners, helping people notice subtle beauty with mindful attention.",
+    "concept": "A mystical jellyfish fairy gliding through streams of golden memories.",
+    "inspiration": "Jellyfish rhythm combined with branching golden rice sheaf tendrils.",
+    "colorMeaning": "• Pink & Violet: Gentleness & fairy magic\n• Gold: Lanna artistry\n• Emerald: Vitality & nature"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

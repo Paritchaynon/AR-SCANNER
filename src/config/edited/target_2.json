@@ -1,0 +1,23 @@
+{
+  "model": "models/95be86a31c36e1c12aa025aaa801ab7a5cca402959610274b070b72cd151d4b4.glb",
+  "th": {
+    "name": "พฤคำ (Phrue Kham)",
+    "title": "พฤคำ (Phrue Kham)",
+    "story": "ในคืนที่สายฝนแรกโปรยปรายลงสู่วัดล้านนา ละอองน้ำกระทบลายพรรณพฤกษาสีทองบนเสาวิหาร ก่อกำเนิดเป็นภูตน้อย 'พฤคำ' พฤคำเดินทางไปทั่วผืนป่าและสวนดอกไม้ คอยเป่าลมหายใจทองคำให้ต้นไม้ที่เหี่ยวเฉากลับมาผลิใบเขียวขจี นำพาความมีชีวิตชีวาและรอยยิ้มกลับคืนมา",
+    "concept": "ภูตแฟรี่ตัวน้อยที่ถือกำเนิดจากพลังชีวิตภายในลวดลายคำพรรณพฤกษา ทำหน้าที่เป็น 'ผู้พิทักษ์พรรณไม้' คอยดูแลเมล็ดพันธุ์ ความสมบูรณ์ของธรรมชาติ และรักษาคุณค่าของมรดกล้านนาให้อยู่คู่ชุมชน",
+    "inspiration": "• ลายคำพรรณพฤกษาล้านนา: ดอกบัว กลีบดอกไม้ เครือเถา และยอดใบอ่อน นำมาตัดทอนเป็นส่วนหัวคล้ายดอกบัวตูม และปีกใบไม้\n• ภูตพฤกษา: ร่างกายกลมมนน่ารัก เป็นมิตร เพื่อเข้าถึงคนรุ่นใหม่\n• แสงประกายคำ: รังสีแห่งชีวิตที่ปลุกต้นไม้และจิตใจผู้คนให้สดชื่น",
+    "colorMeaning": "• สีเขียวมรกต: ตัวแทนของธรรมชาติ พลังชีวิต ความอุดมสมบูรณ์ และการเริ่มต้นใหม่\n• สีทอง: แทนคุณค่าศิลปวัฒนธรรมล้านนา ความสว่างไสวแห่งปัญญา และความศักดิ์สิทธิ์\n• สีส้มอมชมพู: สื่อถึงความอ่อนโยน ความอบอุ่น ความสดใส และความเป็นมิตร"
+  },
+  "en": {
+    "name": "Phrue Kham",
+    "title": "Phrue Kham",
+    "story": "Phrukkham travels through forests, breathing golden light into dormant flora to restore vitality and joy.",
+    "concept": "A botanical fairy born from the vitality of floral gold leaf motifs, guardian of seeds and blossoms.",
+    "inspiration": "Lanna lotus and floral vine motifs, friendly nature spirit.",
+    "colorMeaning": "• Emerald: Life force\n• Gold: Cultural heritage\n• Peach-Pink: Warmth & friendliness"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

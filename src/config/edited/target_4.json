@@ -1,0 +1,23 @@
+{
+  "model": "models/e2cfb49c22be0f6bdfebfff85fbeba3a4df35051c4de72078416c81d1446d5d4.glb",
+  "th": {
+    "name": "บาบัว (Babua)",
+    "title": "บาบัว (Babua)",
+    "story": "บาบัวล่องลอยอยู่เหนือน้ำใสใต้เงาเจดีย์โบราณ ทุกครั้งที่ได้ยินเสียงระฆังลมหรือเสียงสวดมนต์ บาบัวจะเปล่งแสงสีชมพูอ่อนและทอง ละอองน้ำจากงวงของบาบัวนำพาความสงบในจิตใจและปัดเป่าความกังวลให้แก่ผู้พบเห็น",
+    "concept": "ภูตแฟรี่แห่งความสงบสุขและความบริสุทธิ์ ถือกำเนิดจากดอกบัวสวรรค์ในสระโบกขรณีตามคติล้านนา ผสานรูปทรงช้างเผือกมงคลและดอกบัวหลวง",
+    "inspiration": "• ช้างเผือกคู่บ้านคู่เมือง: สื่อถึงพลัง อำนาจ ความสุขุม และความโชคดี\n• ดอกบัวบาน: สัญลักษณ์แห่งความบริสุทธิ์ พุทธบูชา การตื่นรู้ และปัญญา\n• ลวดลายกระจังบัวคำ: ประดับตามหน้าผากและใบหู เพิ่มความศักดิ์สิทธิ์สง่างาม",
+    "colorMeaning": "• สีชมพูกลีบบัว: สื่อถึงความอ่อนโยน เมตตา ความสงบในจิตใจ และความรักอันบริสุทธิ์\n• สีทองลายคำ: สื่อถึงความศักดิ์สิทธิ์และคุณค่าทางจิตวิญญาณแห่งล้านนา\n• สีขาวนวล: สื่อถึงความบริสุทธิ์ ความสะอาด และความดีงาม"
+  },
+  "en": {
+    "name": "Babua",
+    "title": "Babua",
+    "story": "Hovers above tranquil temple pools, spreading ripples of calm and washing away worries.",
+    "concept": "Fairy of serenity and pure consciousness, blending the royal white elephant with the divine lotus.",
+    "inspiration": "Auspicious white elephant and blooming lotus blossoms.",
+    "colorMeaning": "• Lotus Pink: Pure love & tenderness\n• Gold: Sacred heritage\n• White: Purity"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": false,
+  "speed": 0.5
+}

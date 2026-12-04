@@ -1,0 +1,23 @@
+{
+  "model": "models/9997bc65d34f1379022bd7104b31dbc730c244f7816fa8875e955946b2fa9168.glb",
+  "th": {
+    "name": "ปลาข้าวคำ (Pla Khao Kham)",
+    "title": "ปลาข้าวคำ (Pla Khao Kham)",
+    "story": "คืนหนึ่ง แสงจันทร์สะท้อนหยดน้ำลงบนลายพุ่มข้าวบิณฑ์ก้านแย่ง เส้นทองที่เคยสงบนิ่งเริ่มโค้งเข้าหากัน เกิดเป็นลำตัว ครีบ หาง และลืมตาขึ้นกลายเป็น 'ปลาข้าวคำ' แหวกว่ายไปตามสายน้ำและหยาดน้ำค้างเพื่อปลุกลวดลายที่หลับใหลให้กลับมาเปล่งประกาย",
+    "concept": "ภูตแฟรี่รูปลักษณ์ปลา ออกแบบโดยนำโครงสร้างของลายพุ่มข้าวบิณฑ์ก้านแย่งมาตีความร่วมกับความพลิ้วไหวของสัตว์น้ำ ชื่อ 'ข้าวคำ' เชื่อมภาพเมล็ดข้าวกับสีทอง สื่อถึงชีวิตเล็ก ๆ ที่ค่อย ๆ เติบโตเมื่อได้รับการดูแล",
+    "inspiration": "• ลายพุ่มข้าวบิณฑ์ก้านแย่ง: โครงสร้างความสมมาตรและเส้นสายที่แตกแขนง สื่อถึงการเติบโตของต้นข้าว\n• มัจฉาว่ายน้ำ: สัญลักษณ์ของความอุดมสมบูรณ์และการปรับตัวลื่นไหลอย่างอิสระ",
+    "colorMeaning": "• สีแดง: สื่อถึงพลังชีวิต ความกล้าหาญ ความอบอุ่น และความกระตือรือร้นในการค้นหาลวดลายที่ถูกมองข้าม\n• สีทอง: สื่อถึงคุณค่า ความรุ่งเรือง ปัญญา และแสงแห่งความทรงจำ"
+  },
+  "en": {
+    "name": "Pla Khao Kham",
+    "title": "Pla Khao Kham",
+    "story": "Awakens from morning dew to remind onlookers to appreciate the subtle beauty in overlooked details.",
+    "concept": "A golden fish fairy embodying the rhythmic movement of aquatic life and rice grain patterns.",
+    "inspiration": "Symmetrical rice sheaf motifs and flowing fins.",
+    "colorMeaning": "• Red: Life energy\n• Gold: Prosperity & wisdom"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

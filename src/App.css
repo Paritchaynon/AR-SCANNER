@@ -250,6 +250,8 @@ body {
   padding: 0 20px;
 }
 
+.scan-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+
 .scan-viewfinder {
   width: min(260px, 70vw);
   height: min(260px, 70vw);
@@ -897,3 +899,39 @@ body {
   }
   .capture-flight { visibility: hidden; }
 }
+
+.simulator { position: fixed; inset: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 16px; overflow: auto; background: #161a22; color: #faf2db; font: 16px system-ui; }
+.simulator section, .simulator label { display: grid; gap: 8px; }
+.simulator section { max-width: 300px; gap: 16px; }
+.simulator :is(button,select) { padding: 8px; font: inherit; }
+.simulator iframe { max-width: 100%; height: min(844px, 89dvh); border: 3px solid #76674e; border-radius: 22px; background: #20242c; }
+.world-scan-status { animation: scan-status-in 200ms ease-out both; }
+@keyframes scan-status-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.simulator { align-items: flex-start; }
+.simulator section { width: min(100%, 32rem); max-width: none; }
+.simulator fieldset { display: grid; gap: 14px; margin: 0; min-width: 0; padding: 18px; border: 1px solid #76674e; border-radius: 12px; }
+.simulator :is(input,textarea) { box-sizing: border-box; width: 100%; padding: 9px; font: inherit; }
+.simulator textarea { min-height: 6em; resize: vertical; }
+.simulator small { overflow-wrap: anywhere; }
+.simulator :focus-visible { outline: 3px solid #e0ac51; outline-offset: 2px; }
+@media (min-width: 850px) { .simulator iframe { position: sticky; top: 0; } }
+.simulator { background: radial-gradient(ellipse at 70% 0%, #263938, #121c22 72%); color: #f6f1e4; gap: clamp(20px,4vw,64px); padding: clamp(16px,3vw,44px); }
+.simulator section { width: min(100%,36rem); }
+.studio-header { display:flex; align-items:center; gap:18px; }
+.studio-header img { width:76px; height:76px; object-fit:cover; border-radius:16px; }
+.studio-header h1,.studio-preview h2 { margin:0; line-height:1.25; }
+.studio-header p { margin:.4em 0 0; color:#efcd8f; }
+.simulator form { display:grid; gap:18px; }
+.simulator fieldset,.studio-preview { background:#1d2a2e; border:1px solid #455551; border-radius:18px; padding:20px; }
+.simulator legend { padding:0 .5em; color:#f3ce87; font-weight:650; }
+.simulator :is(input,textarea,select,button) { color:#fff9e8; background:#132024; border:1px solid #75857f; border-radius:8px; padding:10px 12px; font:inherit; }
+.simulator button { cursor:pointer; }
+.simulator button[type=submit],.preview-actions button:first-child { background:#efcb86; color:#212725; font-weight:650; }
+.simulator .mind-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px; border-radius:10px; background:#30413e; overflow-wrap:anywhere; }
+.mind-row small { display:block; }
+.studio-preview { display:grid; gap:12px; width:min(100%,480px); box-sizing:border-box; }
+.preview-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.simulator .studio-preview iframe { position:static; box-sizing:border-box; max-width:100%; justify-self:center; height:min(65dvh,844px); }
+@media(min-width:1050px){.studio-preview{position:sticky;top:0}}
+.simulator .editor-check { display:flex; align-items:center; gap:.75rem; }
+.simulator .editor-check input { width:1.25rem; height:1.25rem; accent-color:#dba950; }

@@ -1,0 +1,23 @@
+{
+  "model": "models/311f15b1a23c7e74a3ae220ec8bb69d33dd02f699b7d8692204922e85d0b0ff4.glb",
+  "th": {
+    "name": "ปลาลายคำ (Pla Lai Kham)",
+    "title": "ปลาลายคำ (Pla Lai Kham)",
+    "story": "ในโลกแฟนตาซี มีสายธารแสงไหลผ่านลวดลายคำภายในวิหาร เมื่อหยดแสงสัมผัสลายพุ่มข้าวบิณฑ์ก้านแย่ง ภูตปลาลายคำจึงถือกำเนิดขึ้น ใช้ปลายหางแตะลายที่ผู้คนมองผ่านเบา ๆ แล้วพาไปปรากฏให้ทุกคนมองเห็น เพื่อไม่ให้คุณค่าความทรงจำเลือนหาย",
+    "concept": "ภูตแฟรี่แห่งสายธารพฤกษา นำโครงสร้างลายพุ่มข้าวบิณฑ์ก้านแย่งมาสร้างรูปทรง เส้นโค้งแตกแขนงคล้ายครีบและหางที่พลิ้วไหว แหวกว่ายได้ทั้งในสายน้ำและกระแสแสง",
+    "inspiration": "• ลายพุ่มข้าวบิณฑ์ก้านแย่งล้านนา: เส้นสายกนกที่พลิ้วไหวและสง่างาม\n• ปลาน้ำจืดล้านนา: สื่อถึงสายน้ำปิงและระบบนิเวศอันอุดมสมบูรณ์",
+    "colorMeaning": "• สีทอง: สื่อถึงลายคำ ความทรงคุณค่า และมรดกทางศิลปวัฒนธรรม\n• สีชมพูอมแดง: สื่อถึงพลังชีวิต ความสดใส และความเป็นมิตร\n• สีฟ้าอมเขียว: บริเวณดวงตาและครีบ สื่อถึงสายน้ำ ความสงบ และพลังมนตร์เวท"
+  },
+  "en": {
+    "name": "Pla Lai Kham",
+    "title": "Pla Lai Kham",
+    "story": "Touches faded wall patterns with its tail, bringing them into bright visibility.",
+    "concept": "Fairy of the luminous river, swimming across both water and golden light streams.",
+    "inspiration": "Ping River ecosystem and traditional Lanna foliage patterns.",
+    "colorMeaning": "• Gold: Precious heritage\n• Rosy Pink: Vibrant life\n• Cyan: Serene water"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

@@ -1,4 +1,6 @@
 {
+  "openCharacterInfo": "Character details",
+  "returnToCharacter": "Back to character",
   "viewModel": "View full model",
   "modelGestureHint": "Drag to rotate ? Pinch or scroll to zoom",
   "appTitle": "CNX Design Week",
@@ -129,5 +131,8 @@
       "colorMeaning": "• Pink & Violet: Gentleness & fairy magic\n• Gold: Lanna artistry\n• Emerald: Vitality & nature",
       "image": "/src/assets/image12.jpeg"
     }
-  }
+  },
+  "modelNotAssigned": "3D model is not assigned yet.",
+  "modelLoading": "Loading 3D model…",
+  "modelLoadFailed": "Could not load this 3D model."
 }

@@ -1,20 +1,52 @@
-import React, { useEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, BookOpen, Compass, Palette, X } from 'lucide-react';
+import { Sparkles, BookOpen, Compass, Palette } from 'lucide-react';
 import './CharacterDetailModal.css';
 import CharacterTurntable from './CharacterTurntable';
+
+function focusSheetHeading(node) { node?.focus({ preventScroll: true }); }
 
 export function CharacterDetailModal({ character, onClose, isGatheringParticles }) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('story'); // 'story' | 'concept' | 'inspiration' | 'colorMeaning'
 
   const [closing, setClosing] = useState(false);
+  const stage = React.useRef(null);
+  const [details, setDetails] = useState(false);
+  const [detailsClosing, setDetailsClosing] = useState(false);
 
-  useEffect(() => {
-    if (!closing) return;
-    const timer = setTimeout(onClose, 240);
-    return () => clearTimeout(timer);
-  }, [closing, onClose]);
+
+
+  useLayoutEffect(() => {
+    if (details || !stage.current) return;
+    const card = stage.current.closest('.encounter-card');
+    const backdrop = card.parentElement;
+    function positionClose() {
+      // Inset the close control toward the upper-right shoulder of the model.
+      backdrop.style.setProperty('--model-close-top', (card.offsetTop + 29) + 'px');
+      backdrop.style.setProperty('--model-close-right', (backdrop.clientWidth - card.offsetLeft - card.offsetWidth + 38) + 'px');
+    }
+    positionClose();
+    const observer = new ResizeObserver(positionClose);
+    observer.observe(card);
+    observer.observe(backdrop);
+    return () => observer.disconnect();
+  }, [details, character?.id]);
+
+  function dismiss() {
+    if (details) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setDetails(false);
+        setDetailsClosing(false);
+        requestAnimationFrame(() => stage.current?.querySelector('.model-spark')?.focus({preventScroll:true}));
+      } else {
+        setDetailsClosing(true);
+      }
+    } else {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) onClose();
+      else setClosing(true);
+    }
+  }
 
   if (!character) return null;
 
@@ -34,14 +66,27 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
   return (
     <div 
       className={`char-modal-backdrop ${isGatheringParticles ? 'particles-gathering' : 'particles-completed'}${closing ? ' is-closing' : ''}`}
+      onAnimationEnd={e => { if (closing && e.target === e.currentTarget && e.animationName === 'encounter-release') onClose(); }}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
-          setClosing(true);
+          dismiss();
         }
       }}
     >
+        {/* Close Button */}
+        <button 
+          className={"char-close-btn encounter-close" + (details && !detailsClosing ? " for-info" : "")} 
+          onClick={(e) => {
+            e.stopPropagation();
+            dismiss();
+          }} 
+          aria-label={details ? t('returnToCharacter') : t('close')}
+        >
+          <span className="close-strokes" aria-hidden="true"><i /><i /></span>
+        </button>
+
       <div 
-        className="char-card-container"
+        className="char-card-container encounter-card"
         onClick={(e) => e.stopPropagation()}
       >
         
@@ -51,19 +96,15 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
         <div className="char-card-kanok bl"></div>
         <div className="char-card-kanok br"></div>
 
-        {/* Close Button */}
-        <button 
-          className="char-close-btn" 
-          onClick={(e) => {
-            e.stopPropagation();
-            setClosing(true);
-          }} 
-          aria-label={t('close')}
-        >
-          <X size={18} />
-        </button>
-
-        <CharacterTurntable portrait={character.image} />
+        <div ref={stage} className={'encounter-stage' + (details && !detailsClosing ? ' inspecting' : '')} inert={details}>
+        <CharacterTurntable
+          onInspect={() => setDetails(true)}
+          portrait={character.image}
+          modelUrl={character.model}
+          scale={character.scale}
+          animate={character.animate}
+          speed={character.speed}
+        />
 
         {/* Character Name & Badge */}
         <div className="char-meta">
@@ -74,6 +115,19 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
           <h2 className="char-name">{charData.name || charData.title}</h2>
         </div>
 
+        </div>
+        {details && <section
+          className={`character-sheet${detailsClosing ? ' is-sheet-closing' : ''}`}
+          aria-label={t('openCharacterInfo')}
+          onTransitionEnd={e => {
+            if (detailsClosing && e.target === e.currentTarget && e.propertyName === 'transform') {
+              setDetails(false);
+              setDetailsClosing(false);
+              requestAnimationFrame(() => stage.current?.querySelector('.model-spark')?.focus({preventScroll:true}));
+            }
+          }}
+        >
+        <h2 className="char-name" tabIndex={-1} ref={focusSheetHeading}>{charData.name}</h2>
         {/* Information Category Navigation Tabs */}
         <div className="char-nav-tabs">
           <button 
@@ -121,18 +175,18 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
           ))}
         </div>
 
-        {/* Dismiss Bottom Button */}
         <div className="char-modal-footer">
           <button 
             className="confirm-dismiss-btn" 
             onClick={(e) => {
               e.stopPropagation();
-              setClosing(true);
+              dismiss();
             }}
           >
             <span>{t('close')}</span>
           </button>
         </div>
+        </section>}
 
       </div>
     </div>

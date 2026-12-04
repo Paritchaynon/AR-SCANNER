@@ -1,11 +1,48 @@
-import characterDb from './character_database.json';
+import { editedTargets } from './editedTargets';
+import catalog from './character_database.json?raw';
 
-// Array of targets supporting up to 11 targets
-export const targetsConfig = Object.keys(characterDb).map((key, idx) => {
-  return {
-    index: idx,
-    id: key,
-    titleKey: `targets.${key}.name`,
-    data: characterDb[key]
-  };
+const characterDb = JSON.parse(catalog);
+
+const portraits = import.meta.glob('/src/assets/*.{png,jpg,jpeg,webp}', {
+  eager: true, import: 'default'
 });
+
+function resolveModelUrl(path) {
+  if (!path) return null;
+  if (/^(?:https?:|data:|blob:)/i.test(path)) return path;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+}
+
+export const targetsConfig = Object.entries(characterDb)
+  .map(([id, data]) => ({
+    id,
+    index: data.index,
+    minds: editedTargets[id]?.minds || [],
+    originalImage: data.index < __BASE_MIND_COUNT__,
+    data: {
+      ...data,
+      complete: editedTargets[id]?.complete ?? false,
+      animate: editedTargets[id]?.animate ?? true,
+      speed: editedTargets[id]?.speed ?? 1,
+      ...editedTargets[id]?.th,
+      modelFile: editedTargets[id]?.model ?? data.model,
+      image: portraits[data.image] || data.image,
+      model: resolveModelUrl(editedTargets[id]?.model ?? data.model),
+    },
+  }))
+  .sort((a, b) => a.index - b.index);
+
+if (targetsConfig.some((target, index) => target.index !== index)) {
+  throw new Error('Character target indices must be unique and contiguous from 0.');
+}
+
+export const scanTargets = targetsConfig.filter(target => target.originalImage)
+  .map(target => ({ ...target, scanIndex: target.index }));
+let nextIndex = __BASE_MIND_COUNT__;
+for (const target of targetsConfig) {
+  for (const source of target.minds) {
+    for (let image = 0; image < source.count; image++) {
+      scanTargets.push({ ...target, scanIndex: nextIndex++ });
+    }
+  }
+}

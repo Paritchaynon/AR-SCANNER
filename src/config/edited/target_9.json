@@ -1,0 +1,23 @@
+{
+  "model": "models/42535437a17533fb76ca1743e0278bd93a71d6bb502511d55a0b62a328e9dcc1.glb",
+  "th": {
+    "name": "ยามคำ (Yam Kham)",
+    "title": "ยามคำ (Yam Kham)",
+    "story": "ยามคำเป็นภูตอ่อนโยน ช่างสังเกต รักความเป็นระเบียบ มักหยุดดูสิ่งเล็ก ๆ ที่คนอื่นมองผ่าน ออกเดินทางไปตามมุมเสาและซุ้มประตูเพื่อรับฟังเรื่องราวของลายโบราณ แล้วเก็บรักษาไว้เป็นประกายแสงกลางดอกของตน",
+    "concept": "ภูตแฟรี่แห่งลายประจำยาม ผู้เฝ้าดูแลความทรงจำของลวดลาย ออกแบบจากลายประจำยามที่แผ่ออกจากจุดศูนย์กลางด้วยความสมมาตรอย่างลงตัว",
+    "inspiration": "• ลายประจำยามล้านนา: สัญลักษณ์แห่งความสมดุล มั่นคง การปกปักรักษาทั้งสี่ทิศ\n• ผึ้งและเกสรดอกไม้: การเก็บรวบรวมน้ำหวาน เปรียบเสมือนการเก็บความทรงจำและคุณค่าศิลปะ",
+    "colorMeaning": "• สีชมพูของกลีบดอก: สื่อถึงความอ่อนโยน เมตตา และการดูแลรักษา\n• สีเหลืองทองของปีกและเครือเถา: แสงแห่งความทรงจำและคุณค่าที่ได้รับการสืบทอดจากอดีตสู่ปัจจุบัน"
+  },
+  "en": {
+    "name": "Yam Kham",
+    "title": "Yam Kham",
+    "story": "Listens to ancient stories behind temple pillars and stores them as radiant gems in its heart.",
+    "concept": "Fairy of four-directional symmetry from Pra-Jam-Yam guardian flower patterns.",
+    "inspiration": "Pra-Jam-Yam sacred protective geometry and floral nectar.",
+    "colorMeaning": "• Petal Pink: Gentle compassion\n• Golden Yellow: Treasured memories"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

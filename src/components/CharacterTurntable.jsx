@@ -1,62 +1,75 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Expand, X } from 'lucide-react';
+import * as T from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-// The turntable owns the model group, so an FBX can replace the mock geometry.
-export default function CharacterTurntable({ portrait }) {
+function disposeModel(root) {
+  root.traverse(object => {
+    object.geometry?.dispose();
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    materials.filter(Boolean).forEach(material => {
+      Object.values(material).forEach(value => value?.isTexture && value.dispose());
+      material.dispose();
+    });
+  });
+}
+
+function getScaleValues(scale) {
+  const values = String(scale || '1 1 1').trim().split(/[\s,]+/).map(Number);
+  return values.length === 3 && values.every(Number.isFinite) ? values : [1, 1, 1];
+}
+
+export default function CharacterTurntable({ portrait, modelUrl, scale, animate = true, speed = 1, onInspect }) {
+  const tap = useRef(null);
   const { t } = useTranslation();
   const viewer = useRef(null);
-  const expandButton = useRef(null);
-  async function collapse() {
-    const dialog = viewer.current;
-    if (!dialog.matches(':modal') || dialog.classList.contains('is-collapsing')) return;
-    dialog.classList.add('is-collapsing');
-    await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
-    if (!dialog.isConnected) return;
-    dialog.close();
-    dialog.show();
-    dialog.classList.remove('is-collapsing');
-    expandButton.current.focus();
-  }
   const mount = useRef(null);
+  const resetView = useRef(null);
+  const [modelState, setModelState] = useState(modelUrl ? 'loading' : 'missing');
+
+  function inspectModel() {
+    resetView.current?.();
+    onInspect?.();
+  }
+
+
   useEffect(() => {
     const host = mount.current;
-    if (!viewer.current.open) viewer.current.show();
-    const T = window.AFRAME.THREE;
+    const dialog = viewer.current;
+    resetView.current = null;
+    if (!modelUrl) {
+      setModelState('missing');
+      return undefined;
+    }
+
+    setModelState('loading');
     let renderer;
     try {
       renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
     } catch {
-      return;
+      setModelState('failed');
+      return undefined;
     }
+
+    let disposed = false;
+    let loadedScene = null;
+    let mixer = null;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(148, 132, false);
     host.appendChild(renderer.domElement);
+
     const scene = new T.Scene();
-    const camera = new T.PerspectiveCamera(32, 148 / 132, .1, 20);
+    const camera = new T.PerspectiveCamera(32, 148 / 132, .1, 100);
     camera.position.set(0, 1.55, 4.4);
     camera.lookAt(0, 1, 0);
     const model = new T.Group();
     scene.add(model);
-    function part(geometry, color, x, y, z) {
-      const mesh = new T.Mesh(geometry, new T.MeshStandardMaterial({ color, flatShading: true }));
-      mesh.position.set(x, y, z);
-      model.add(mesh);
-      return mesh;
-    }
-    part(new T.CylinderGeometry(.64, .72, .1, 32), 0xa57840, 0, .04, 0);
-    part(new T.ConeGeometry(.48, 1.04, 8), 0x8e3543, 0, .62, 0);
-    part(new T.IcosahedronGeometry(.32, 1), 0xffd399, 0, 1.39, 0);
-    part(new T.ConeGeometry(.34, .56, 8), 0xe2a843, 0, 1.86, 0);
-    for (const side of [-1, 1]) {
-      part(new T.OctahedronGeometry(.18), 0xe9b857, side * .32, .98, 0);
-      part(new T.SphereGeometry(.035, 8, 6), 0x382322, side * .115, 1.43, .28);
-    }
     scene.add(new T.HemisphereLight(0xfff4d6, 0xa25861, 2));
     const key = new T.DirectionalLight(0xffefd0, 2.4);
     key.position.set(3, 5, 4);
     scene.add(key);
+
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 1, 0);
     controls.enablePan = false;
@@ -66,46 +79,138 @@ export default function CharacterTurntable({ portrait }) {
     controls.autoRotateSpeed = 2.8;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let resumeAt = 0;
-    controls.addEventListener('start', () => { resumeAt = Infinity; });
-    controls.addEventListener('end', () => { resumeAt = performance.now() + 2400; });
-    const resize = new ResizeObserver(() => {
-      const { clientWidth: w, clientHeight: h } = host;
-      if (!w || !h) return;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+    let hintTimer;
+    controls.addEventListener('start', () => {
+      clearTimeout(hintTimer);
+      dialog.classList.add('is-orbiting');
+      resumeAt = Infinity;
     });
+    controls.addEventListener('end', () => {
+      resumeAt = performance.now() + 2400;
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => dialog.classList.remove('is-orbiting'), 850);
+    });
+
+    new GLTFLoader().load(modelUrl, gltf => {
+      if (disposed) {
+        disposeModel(gltf.scene);
+        return;
+      }
+      loadedScene = gltf.scene;
+      if (animate && gltf.animations.length) {
+        mixer = new T.AnimationMixer(loadedScene);
+        mixer.timeScale = speed;
+        mixer.clipAction(gltf.animations[0]).play();
+      }
+      loadedScene.scale.set(...getScaleValues(scale));
+      loadedScene.updateMatrixWorld(true);
+      const bounds = new T.Box3().setFromObject(loadedScene);
+      const center = bounds.getCenter(new T.Vector3());
+      const height = Math.max(bounds.max.y - bounds.min.y, .5);
+      loadedScene.position.x -= center.x;
+      loadedScene.position.y -= bounds.min.y;
+      loadedScene.position.z -= center.z;
+      loadedScene.updateMatrixWorld(true);
+      model.add(loadedScene);
+      controls.target.set(0, height / 2, 0);
+      camera.position.set(0, height * .9, Math.max(height * 2.3, 2.5));
+      camera.near = Math.max(height / 100, .01);
+      camera.far = Math.max(height * 20, 100);
+      camera.lookAt(controls.target);
+      camera.updateProjectionMatrix();
+      controls.minDistance = Math.max(height * .5, .8);
+      controls.maxDistance = Math.max(height * 6, 7);
+      controls.update();
+      controls.saveState();
+      resetView.current = () => controls.reset();
+      dialog.classList.add('is-ready');
+      setModelState('ready');
+    }, undefined, () => {
+      if (!disposed) setModelState('failed');
+    });
+
+    // Keep the old camera frustum as the central reference and draw its surroundings too.
+    const backdrop = host.closest('.char-modal-backdrop');
+    function fitCanvas() {
+      const width = host.clientWidth, height = host.clientHeight;
+      if (!width || !height) return;
+      let left = 0, top = 0;
+      const expanded = !dialog.closest('[inert]');
+      if (expanded) {
+        for (let el = host; el && el !== backdrop; el = el.offsetParent) {
+          left += el.offsetLeft;
+          top += el.offsetTop;
+        }
+      }
+      const drawWidth = expanded ? backdrop.clientWidth : width;
+      const drawHeight = expanded ? backdrop.clientHeight : height;
+      Object.assign(renderer.domElement.style, {
+        left: -left + 'px', top: -top + 'px', width: drawWidth + 'px', height: drawHeight + 'px'
+      });
+      renderer.setSize(drawWidth, drawHeight, false);
+      camera.setViewOffset(width, height, -left, -top, drawWidth, drawHeight);
+    }
+    const resize = new ResizeObserver(fitCanvas);
     resize.observe(host);
+    resize.observe(backdrop);
+    resize.observe(host.closest('.encounter-card'));
+    fitCanvas();
     let last = performance.now();
     renderer.setAnimationLoop(() => {
       const now = performance.now();
+      mixer?.update(Math.min(.05, (now - last) / 1000));
       const ramp = Math.min(1, Math.max(0, (now - resumeAt) / 850));
-      controls.autoRotate = !motion.matches && ramp > 0;
+      controls.autoRotate = animate && !motion.matches && ramp > 0;
       controls.autoRotateSpeed = 2.8 * ramp * ramp * (3 - 2 * ramp);
       controls.update(Math.min(.05, (now - last) / 1000));
       last = now;
       renderer.render(scene, camera);
     });
+
     return () => {
+      disposed = true;
       resize.disconnect();
+      clearTimeout(hintTimer);
+      dialog.classList.remove('is-orbiting');
+      dialog.classList.remove('is-ready');
+      resetView.current = null;
       controls.dispose();
       renderer.setAnimationLoop(null);
-      model.children.forEach(mesh => { mesh.geometry.dispose(); mesh.material.dispose(); });
+      if (loadedScene) disposeModel(loadedScene);
+      mixer?.stopAllAction();
+      if (mixer && loadedScene) mixer.uncacheRoot(loadedScene);
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
     };
-  }, []);
-  return <dialog className="turntable-viewer" ref={viewer} aria-label={t('viewModel')}
-    onCancel={event => { event.preventDefault(); collapse(); }}>
-    <div className="character-turntable" ref={mount}>
-      {portrait && <img src={portrait} alt="" />}
+  }, [modelUrl, scale, animate, speed]);
+
+  const statusKey = modelState === 'missing'
+    ? 'modelNotAssigned'
+    : modelState === 'loading'
+      ? 'modelLoading'
+      : modelState === 'failed'
+        ? 'modelLoadFailed'
+        : null;
+
+  return <div className="turntable-viewer" ref={viewer}>
+    <div className="character-turntable" ref={mount}
+      onPointerDownCapture={e => {
+        tap.current = e.isPrimary && e.button === 0 ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
+      }}
+      onPointerMoveCapture={e => {
+        const start = tap.current;
+        if (start && Math.hypot(e.clientX-start.x,e.clientY-start.y) > 8) tap.current = null;
+      }}
+      onPointerCancel={() => { tap.current = null; }}
+      onPointerUpCapture={e => {
+        const start = tap.current;
+        tap.current = null;
+        if (start?.id === e.pointerId && Math.hypot(e.clientX-start.x,e.clientY-start.y) <= 8) inspectModel();
+      }}>
+      {(!modelUrl || modelState === 'failed') && portrait && <img src={portrait} alt="" />}
+      {statusKey && <span className="turntable-status">{t(statusKey)}</span>}
     </div>
-    <button className="turntable-expand" ref={expandButton} aria-label={t('viewModel')}
-      onClick={() => { viewer.current.close(); viewer.current.showModal(); }}>
-      <Expand size={17} />
-    </button>
-    <button className="turntable-close" aria-label={t('close')} onClick={collapse}><X /></button>
-    <p className="turntable-hint">{t('modelGestureHint')}</p>
-  </dialog>;
+    <button className="model-spark" onClick={inspectModel} aria-label={t('openCharacterInfo')}><span aria-hidden="true">✦</span></button>
+  </div>;
 }

@@ -1,0 +1,23 @@
+{
+  "model": "models/12e56d0fcda83068e1924b73cb174e37b590910e6a01ad62038945f8b637a470.glb",
+  "th": {
+    "name": "รวงคำ (Ruangkham)",
+    "title": "รวงคำ (Ruangkham)",
+    "story": "เมื่อหมู่บ้านในล้านนาเผชิญภัยแล้ง ชาวบ้านนำข้าวกำสุดท้ายถวายพระพุทธรูปในวิหาร ในคืนวันเพ็ญ แสงจันทร์ส่องกระทบลายคำดอกข้าวบิณฑ์ก้านแยก เกิดประกายทองรวมตัวกับจิตวิญญาณแมวป่า กลายเป็น 'รวงคำ' เมื่อใช้พลัง ลายหัวไหล่จะคลี่เป็น 'ปีกก้านคำ' โปรยละอองทองฟื้นฟูเมล็ดพันธุ์ให้งอกงามอีกครั้ง",
+    "concept": "ภูตแฟรี่แมวป่าผู้พิทักษ์เมล็ดพันธุ์ ความอุดมสมบูรณ์ และการเติบโตของแผ่นดินล้านนา คำว่า 'รวง' สื่อถึงรวงข้าว และ 'คำ' หมายถึงทองคำ รวมเป็น 'รวงข้าวสีทอง' อันเป็นตัวแทนของความเจริญงอกงาม ผ่านการออกแบบลดทอนแบบ Chibi และ Pareidolia",
+    "inspiration": "• ลายดอกข้าวบิณฑ์ก้านแยก: รูปทรงแกนกลางและก้านแตกแขนง นำมาออกแบบเป็นหน้ากาก ลายขนแก้ม หน้าอก และเปลวลายเหนือศีรษะ สื่อถึงการเติบโตและการส่งต่อภูมิปัญญา\n• แมวป่า: สัตว์คล่องแคล่ว ว่องไว สายตาเฉียบคม ผู้เฝ้าดูแลท้องนาและพืชผล\n• ภูตแฟรี่: ตัวแทนของพลังธรรมชาติและการฟื้นฟูดินแดน",
+    "colorMeaning": "• สีแดง: สื่อถึงพลังชีวิต ความกล้าหาญ ความอบอุ่น และพลังแห่งการเจริญเติบโตก้าวข้ามอุปสรรค\n• สีทอง: แทนความศักดิ์สิทธิ์ คุณค่าของลายคำ และความอุดมสมบูรณ์ดั่งรวงข้าวสีทอง\n• สีเขียวมรกต (ดวงตา): สื่อถึงพลังธรรมชาติ ความสดชื่น และความหวัง"
+  },
+  "en": {
+    "name": "Ruangkham",
+    "title": "Ruangkham",
+    "story": "Born under the full moon when moonlight hit golden rice patterns, Ruangkham spreads golden wings to revitalize crops and bless the land.",
+    "concept": "A wildcat fairy guardian of seeds, fertility, and the growth of Lanna earth, derived from golden rice sheaf motifs.",
+    "inspiration": "Flowering rice sheaf pattern, agile wildcat, and protective nature spirits.",
+    "colorMeaning": "• Red: Vitality & courage\n• Gold: Sacred abundance\n• Emerald Green: Nature & hope"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}

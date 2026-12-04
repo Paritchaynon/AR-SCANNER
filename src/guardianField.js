@@ -2,6 +2,32 @@ import 'aframe';
 
 const { THREE } = window.AFRAME;
 
+window.AFRAME.registerComponent('gltf-autoplay', {
+  schema: { speed: { default: 1 } },
+  init() {
+    this.onModelLoaded = event => {
+      const { model } = event.detail;
+      const clips = model.animations || [];
+      if (!clips.length) return;
+      this.mixer?.stopAllAction();
+      this.mixerRoot = model;
+      this.mixer = new THREE.AnimationMixer(model);
+      this.mixer.clipAction(clips[0]).play();
+    };
+    this.el.addEventListener('model-loaded', this.onModelLoaded);
+  },
+  tick(_, delta) {
+    this.mixer?.update(this.data.speed * (delta || 0) / 1000);
+  },
+  remove() {
+    this.el.removeEventListener('model-loaded', this.onModelLoaded);
+    if (this.mixer) {
+      this.mixer.stopAllAction();
+      this.mixer.uncacheRoot(this.mixerRoot);
+    }
+  },
+});
+
 window.AFRAME.registerComponent('guardian-field', {
   schema: { capturing: { default: false } },
   init() {

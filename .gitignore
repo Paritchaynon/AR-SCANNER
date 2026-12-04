@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 *.docx
+
+# Local Developer Mode editor and simulator
+/targetEditorPlugin.js
+/src/components/Simulator.jsx
+/src/components/TargetEditor.jsx

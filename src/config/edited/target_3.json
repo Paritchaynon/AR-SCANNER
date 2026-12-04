@@ -1,0 +1,23 @@
+{
+  "model": "models/8aad2b81134b19599bf8eda293cc814ee929161f3f7c7d2d0cb994a9c2686e78.glb",
+  "th": {
+    "name": "ษาคำ (Saa Kham)",
+    "title": "ษาคำ (Saa Kham)",
+    "story": "ษาคำมีหน้าที่ดูแลไม่ให้สีทองของลวดลายคำเลือนหาย ทุกคืนจะบินไปตามผนัง เสา และเครื่องประดับในวิหาร พร้อมโปรยละอองแสงลงบนลวดลาย เมื่อใดที่ผู้คนหยุดมองและเห็นคุณค่า แสงบนร่างของษาคำจะสว่างขึ้น ช่วยสืบสานความทรงจำโบราณมิให้สูญสลาย",
+    "concept": "ภูตแฟรี่ผู้อนุรักษ์ลวดลายและงานช่างทองล้านนา ถอดรูปทรงจากลวดลายคำพรรณพฤกษา ศีรษะคล้ายดอกไม้ตูมกำลังผลิบาน มีปีกใบไม้และกลีบดอกสีทอง นำเสนอการผลิบานของภูมิปัญญาล้านนาในรูปแบบร่วมสมัย",
+    "inspiration": "• ลวดลายคำพรรณพฤกษา: เส้นสายโค้งเว้าของกลีบดอก ยอดแหลม และใบไม้\n• เกสรดอกไม้สีแดง: ศูนย์กลางพลังชีวิตที่เปรียบดั่งหัวใจแห่งการพิทักษ์\n• ปีกพฤกษา: อิสระแห่งจินตนาการและการโบยบินเผยแพร่คุณค่าวัฒนธรรม",
+    "colorMeaning": "• สีทอง: สีหลัก สื่อถึงศิลปะลายคำล้านนา ความศักดิ์สิทธิ์ ความรุ่งเรือง และภูมิปัญญาท้องถิ่น\n• สีแดง: บริเวณลำตัว สื่อถึงพลังชีวิต ความกล้าหาญ ความอบอุ่น และความมุ่งมั่น\n• สีเหลืองนวล: ปลายกลีบและปีก สื่อถึงการผลิบานและการเติบโตอย่างอิสระ"
+  },
+  "en": {
+    "name": "Saa Kham",
+    "title": "Saa Kham",
+    "story": "Flies across temple murals every night, dusting shimmering gold to keep heritage alive in people's hearts.",
+    "concept": "A fairy preserver of goldsmith craft and blooming botanical motifs.",
+    "inspiration": "Blooming flower buds, leaf wings, and heart-shaped red petal body.",
+    "colorMeaning": "• Gold: Sacred art\n• Red: Life & bravery\n• Soft Yellow: Blossoming freedom"
+  },
+  "minds": [],
+  "complete": false,
+  "animate": true,
+  "speed": 1
+}
