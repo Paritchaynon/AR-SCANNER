@@ -16,7 +16,13 @@
     "inspiration": "Peony flower (wealth & nobility), Guardian Lion (courage & protection), and Lanna sacred gold patterns.",
     "colorMeaning": "• Red: Life energy & auspicious blessing\n• Gold: Lanna sacred art & wisdom\n• Pink: Gentleness & peony grace\n• Pale Yellow: Light of nature & new beginnings"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "17200538946f3447666d71ccee4185d56e005294fb6bf8604e8de1142ac9f63b",
+      "count": 1,
+      "name": "botan1.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1
