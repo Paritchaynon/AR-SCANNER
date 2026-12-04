@@ -27,7 +27,7 @@ export async function loadImages(root, hash) {
   return readImages(await readFile(path.join(root,'src/config/mind',hash+'.mind')))
 }
 
-export async function compileTargets(root) {
+export async function compileTargets(root, mobile = false) {
   const original = await readFile(path.join(root,'public/targets.mind'))
   const images = readImages(original)
   const baseCount = images.length
@@ -43,6 +43,15 @@ export async function compileTargets(root) {
       images.push(...rows)
     }
   }
+  if (mobile) {
+    // Keep each target and both tracking levels. Sample its recognition pyramid
+    // across near and far scales to limit the decoded feature tables in the worker.
+    for (const image of images) {
+      const levels = image.matchingData
+      image.matchingData = levels.filter((_, i) => i % 3 === 0 || i === levels.length - 1)
+    }
+    return {baseCount, bytes: encode({v:2, dataList:images})}
+  }
   return {baseCount, bytes: images.length === baseCount ? original : encode({v:2,dataList:images})}
 }
 
@@ -56,17 +65,23 @@ export function mindBundlePlugin() {
       return {define:{__BASE_MIND_COUNT__:JSON.stringify(base.length)}}
     },
     configureServer(server) {
-      server.middlewares.use(server.config.base+'scanner-targets.mind',async (_req,res) => {
+      for (const mobile of [false, true]) {
+        const file = mobile ? 'scanner-mobile.mind' : 'scanner-targets.mind'
+        server.middlewares.use(server.config.base+file,async (_req,res) => {
         try {
-          const {bytes} = await compileTargets(root)
+          const {bytes} = await compileTargets(root, mobile)
           res.writeHead(200,{'Content-Type':'application/octet-stream','Cache-Control':'no-store'})
           res.end(Buffer.from(bytes))
         } catch { res.writeHead(500); res.end('Cannot load scan targets') }
-      })
+        })
+      }
     },
     async generateBundle() {
-      const {bytes} = await compileTargets(root)
-      this.emitFile({type:'asset',fileName:'scanner-targets.mind',source:bytes})
+      for (const mobile of [false, true]) {
+        const {bytes} = await compileTargets(root, mobile)
+        const fileName = mobile ? 'scanner-mobile.mind' : 'scanner-targets.mind'
+        this.emitFile({type:'asset', fileName, source:bytes})
+      }
     }
   }
 }

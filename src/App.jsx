@@ -10,6 +10,9 @@ import CharacterDetailModal from './components/CharacterDetailModal';
 import cardFrameImg from './assets/hud/card-frame.png';
 import linesImg from './assets/hud/lines.png';
 
+const mobileScanner = window.matchMedia('(pointer: coarse)').matches;
+const targetFile = mobileScanner ? 'scanner-mobile.mind' : 'scanner-targets.mind';
+
 const motes = Array.from({ length: 32 }, (_, i) => {
   const angle = i * 2.4;
   const spread = 26 + (i % 7) * 8;
@@ -324,10 +327,10 @@ function App({ simulation = false }) {
         <button onClick={() => window.location.reload()}>{t('scannerRetry')}</button>
       </div>}
       {hasStartedApp && <div className="ar-container">
-        <a-scene ref={scene}
-          mindar-image={simulation ? undefined : `imageTargetSrc: ${import.meta.env.BASE_URL}scanner-targets.mind; autoStart: true; uiLoading: no; uiScanning: no`}
+        <a-scene ref={scene} embedded="" loading-screen="enabled: false"
+          mindar-image={simulation ? undefined : `imageTargetSrc: ${import.meta.env.BASE_URL}${targetFile}; autoStart: true; uiLoading: no; uiScanning: no`}
           color-space="sRGB"
-          renderer="colorManagement: true, physicallyCorrectLights"
+          renderer={mobileScanner ? "alpha: true; antialias: false; maxCanvasWidth: 960; maxCanvasHeight: 960" : "alpha: true; colorManagement: true"}
           vr-mode-ui="enabled: false"
           xr-mode-ui="enabled: false"
           device-orientation-permission-ui="enabled: false"
