@@ -96,7 +96,7 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
         <div className="char-card-kanok bl"></div>
         <div className="char-card-kanok br"></div>
 
-        <div ref={stage} className={'encounter-stage' + (details && !detailsClosing ? ' inspecting' : '')} inert={details}>
+        <div ref={stage} className={'encounter-stage' + (details && !detailsClosing ? ' inspecting' : '') + (detailsClosing ? ' morphing-out' : '')} inert={details}>
         <CharacterTurntable
           onInspect={() => setDetails(true)}
           portrait={character.image}

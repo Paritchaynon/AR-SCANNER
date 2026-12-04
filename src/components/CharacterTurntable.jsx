@@ -78,6 +78,7 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
     controls.maxDistance = 7;
     controls.autoRotateSpeed = 2.8;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let returnOrbit = null;
     let resumeAt = 0;
     let hintTimer;
     controls.addEventListener('start', () => {
@@ -121,8 +122,13 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
       controls.minDistance = Math.max(height * .5, .8);
       controls.maxDistance = Math.max(height * 6, 7);
       controls.update();
-      controls.saveState();
-      resetView.current = () => controls.reset();
+      const front = new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+      resetView.current = () => {
+        const from = new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+        const angle = front.theta - from.theta;
+        returnOrbit = { from, angle: Math.atan2(Math.sin(angle), Math.cos(angle)), front, start: performance.now() };
+        resumeAt = returnOrbit.start + 2400;
+      };
       dialog.classList.add('is-ready');
       setModelState('ready');
     }, undefined, () => {
@@ -135,7 +141,8 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
       const width = host.clientWidth, height = host.clientHeight;
       if (!width || !height) return;
       let left = 0, top = 0;
-      const expanded = !dialog.closest('[inert]');
+      const stage = dialog.closest('.encounter-stage');
+      const expanded = !dialog.closest('[inert]') || stage?.classList.contains('morphing-out');
       if (expanded) {
         for (let el = host; el && el !== backdrop; el = el.offsetParent) {
           left += el.offsetLeft;
@@ -154,6 +161,8 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
     resize.observe(host);
     resize.observe(backdrop);
     resize.observe(host.closest('.encounter-card'));
+    const stageObserver = new MutationObserver(fitCanvas);
+    stageObserver.observe(host.closest('.encounter-stage'), { attributes: true, attributeFilter: ['class'] });
     fitCanvas();
     let last = performance.now();
     renderer.setAnimationLoop(() => {
@@ -162,7 +171,20 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
       const ramp = Math.min(1, Math.max(0, (now - resumeAt) / 850));
       controls.autoRotate = animate && !motion.matches && ramp > 0;
       controls.autoRotateSpeed = 2.8 * ramp * ramp * (3 - 2 * ramp);
-      controls.update(Math.min(.05, (now - last) / 1000));
+      if (returnOrbit) {
+        const { from, angle, front, start } = returnOrbit;
+        const progress = motion.matches ? 1 : Math.min(1, (now - start) / 480);
+        const ease = progress * progress * (3 - 2 * progress);
+        camera.position.setFromSphericalCoords(
+          T.MathUtils.lerp(from.radius, front.radius, ease),
+          T.MathUtils.lerp(from.phi, front.phi, ease),
+          from.theta + angle * ease
+        ).add(controls.target);
+        camera.lookAt(controls.target);
+        if (progress === 1) returnOrbit = null;
+      } else {
+        controls.update(Math.min(.05, (now - last) / 1000));
+      }
       last = now;
       renderer.render(scene, camera);
     });
@@ -170,6 +192,7 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
     return () => {
       disposed = true;
       resize.disconnect();
+      stageObserver.disconnect();
       clearTimeout(hintTimer);
       dialog.classList.remove('is-orbiting');
       dialog.classList.remove('is-ready');
