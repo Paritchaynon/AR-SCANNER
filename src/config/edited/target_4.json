@@ -16,7 +16,13 @@
     "inspiration": "Auspicious white elephant and blooming lotus blossoms.",
     "colorMeaning": "• Lotus Pink: Pure love & tenderness\n• Gold: Sacred heritage\n• White: Purity"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "b24b58d4f36948b0be7b9f7a959f180e7b27342c5527c0bb8844df4d0cac96c3",
+      "count": 1,
+      "name": "Babua Test.mind"
+    }
+  ],
   "complete": false,
   "animate": false,
   "speed": 0.5

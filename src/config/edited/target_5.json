@@ -16,7 +16,13 @@
     "inspiration": "Manta ray elegance and Kanok vine curves.",
     "colorMeaning": "• Deep Indigo: Mystery & night sky\n• Gold: Guiding hope\n• Soft White: Sincerity"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "4b8165ee68b41980b3b47af53159ac2e77bbf430396f438a38cc3c0a6a53fef2",
+      "count": 30,
+      "name": "Bin Kham.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1

@@ -16,7 +16,18 @@
     "inspiration": "Floating floral filler motifs in Lanna gold stencil art.",
     "colorMeaning": "• Bright Red: Joyful energy\n• Gold: Luminous cheerfulness"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "4e0dd51a9e4022d88a568631ed3e929e3d198055a084a8141bb25e1c49623bbd",
+      "count": 30,
+      "name": "Dok Loi Black.mind"
+    },
+    {
+      "hash": "166f56b3dfa3abf1a51c30ad974cb58b6df361c5d6c5ce0b2b603c3061caf720",
+      "count": 30,
+      "name": "Dok Loi White.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1

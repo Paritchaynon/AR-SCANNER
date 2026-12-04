@@ -16,7 +16,13 @@
     "inspiration": "Symmetrical rice sheaf motifs and flowing fins.",
     "colorMeaning": "• Red: Life energy\n• Gold: Prosperity & wisdom"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "bc2cc0ad1528eaa5ffb2c51c0843e909e31faa1c5e346edb681c08e3bd8195e4",
+      "count": 30,
+      "name": "Pla Khao Kham no BG.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1

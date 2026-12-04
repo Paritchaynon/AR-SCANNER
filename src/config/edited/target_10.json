@@ -16,7 +16,13 @@
     "inspiration": "Jellyfish rhythm combined with branching golden rice sheaf tendrils.",
     "colorMeaning": "• Pink & Violet: Gentleness & fairy magic\n• Gold: Lanna artistry\n• Emerald: Vitality & nature"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "360285b5b320eae3797d8a4ded69c582f44347dcc31f4947b8cdb7bd3d23d806",
+      "count": 30,
+      "name": "Phrai Ruang Kham.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1

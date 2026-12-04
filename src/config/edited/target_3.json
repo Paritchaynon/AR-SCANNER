@@ -16,7 +16,13 @@
     "inspiration": "Blooming flower buds, leaf wings, and heart-shaped red petal body.",
     "colorMeaning": "• Gold: Sacred art\n• Red: Life & bravery\n• Soft Yellow: Blossoming freedom"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "68a2965c79b161b6dfe72716fca3db24885cd8e238d07eb1f4b849e7a082b55d",
+      "count": 30,
+      "name": "Saa Kham no bg.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1

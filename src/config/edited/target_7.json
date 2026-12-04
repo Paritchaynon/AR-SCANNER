@@ -16,7 +16,18 @@
     "inspiration": "Ping River ecosystem and traditional Lanna foliage patterns.",
     "colorMeaning": "• Gold: Precious heritage\n• Rosy Pink: Vibrant life\n• Cyan: Serene water"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "cbdc704bc37a7ccc4920a1c55d02f357eaac498aa6708a9a612e2df0a4b0bd89",
+      "count": 30,
+      "name": "Pla Lai Kham White.mind"
+    },
+    {
+      "hash": "b31661d4e4639b959f8871d80332feeb4472aad76f5050272db7061febeb3a0c",
+      "count": 30,
+      "name": "Pla Lai Kham Black.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1

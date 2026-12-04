@@ -16,7 +16,13 @@
     "inspiration": "Pra-Jam-Yam sacred protective geometry and floral nectar.",
     "colorMeaning": "• Petal Pink: Gentle compassion\n• Golden Yellow: Treasured memories"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "504b9453268f89b51a7f0ff9b1de9564e3147db2b1a1be07d1eb447aea201bed",
+      "count": 29,
+      "name": "YamKham.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1
