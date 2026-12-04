@@ -253,8 +253,9 @@ body {
 .scan-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
 
 .scan-viewfinder {
-  width: min(260px, 70vw);
-  height: min(260px, 70vw);
+  --scan-size: min(260px, 70vw);
+  width: var(--scan-size);
+  height: var(--scan-size);
   position: relative;
 }
 
@@ -307,11 +308,9 @@ body {
 }
 
 @keyframes laser {
-  0%   { top: 0;    opacity: 0; }
-  10%  { opacity: 1; }
-  50%  { top: 100%; }
-  90%  { opacity: 1; }
-  100% { top: 0;    opacity: 0; }
+  0%, 100% { transform: translate3d(0,0,0); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  50% { transform: translate3d(0,var(--scan-size),0); }
 }
 
 @keyframes pulse {
@@ -807,7 +806,7 @@ body {
   .header { padding: 10px 12px; }
   .title h1 { font-size: 0.95rem; }
   .lang-toggle, .fullscreen-btn { padding: 5px 10px; font-size: 0.75rem; }
-  .scan-viewfinder { width: 220px; height: 220px; }
+  .scan-viewfinder { --scan-size: 220px; }
   .info-content { padding: 16px; }
   .info-content h2 { font-size: 1.05rem; }
   .info-content p { font-size: 0.82rem; }
@@ -816,7 +815,7 @@ body {
 @media (min-width: 768px) {
   .header { padding: 18px 24px; }
   .title h1 { font-size: 1.3rem; }
-  .scan-viewfinder { width: 320px; height: 320px; }
+  .scan-viewfinder { --scan-size: 320px; }
   .info-content { max-width: 440px; padding: 28px; }
   .info-content h2 { font-size: 1.4rem; }
   .info-content p { font-size: 0.95rem; }

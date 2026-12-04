@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Pointer } from 'lucide-react';
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -82,16 +83,11 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let returnOrbit = null;
     let resumeAt = 0;
-    let hintTimer;
     controls.addEventListener('start', () => {
-      clearTimeout(hintTimer);
-      dialog.classList.add('is-orbiting');
       resumeAt = Infinity;
     });
     controls.addEventListener('end', () => {
       resumeAt = performance.now() + 2400;
-      clearTimeout(hintTimer);
-      hintTimer = setTimeout(() => dialog.classList.remove('is-orbiting'), 850);
     });
 
     new GLTFLoader().load(modelUrl, gltf => {
@@ -197,8 +193,6 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
       disposed = true;
       resize.disconnect();
       stageObserver.disconnect();
-      clearTimeout(hintTimer);
-      dialog.classList.remove('is-orbiting');
       dialog.classList.remove('is-ready');
       resetView.current = null;
       controls.dispose();
@@ -240,6 +234,6 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
         <progress className="model-load-progress" max={1} value={progress} aria-label={t(statusKey)} />
       )}</span>}
     </div>
-    <button className="model-spark" onClick={inspectModel} aria-label={t('openCharacterInfo')}><span aria-hidden="true">✦</span></button>
+    <button className="model-spark" onClick={inspectModel} aria-label={t('openCharacterInfo')}><Pointer aria-hidden="true" size={28} strokeWidth={2} /></button>
   </div>;
 }

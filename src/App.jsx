@@ -10,6 +10,26 @@ import CharacterDetailModal from './components/CharacterDetailModal';
 import cardFrameImg from './assets/hud/card-frame.png';
 import linesImg from './assets/hud/lines.png';
 
+// MindAR runs a synchronous tracking pass for every target during startup.
+// Targets with the same tracking tensor dimensions share the compiled kernels.
+window.MINDAR.IMAGE.Controller.prototype.dummyRun = async function warmScanner(video) {
+  const input = this.inputLoader.loadInput(video);
+  try {
+    this.cropDetector.detect(input);
+    const sizes = new Set();
+    const frames = this.tracker.trackingKeyframeList;
+    for (const [index, frame] of frames.entries()) {
+      const size = frame.width + 'x' + frame.height;
+      if (sizes.has(size)) continue;
+      sizes.add(size);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      this.tracker.track(input, [[1,1,1,1], [1,1,1,1], [1,1,1,1]], index);
+    }
+  } finally {
+    input.dispose();
+  }
+};
+
 const mobileScanner = window.matchMedia('(pointer: coarse)').matches;
 const targetFile = mobileScanner ? 'scanner-mobile.mind' : 'scanner-targets.mind';
 

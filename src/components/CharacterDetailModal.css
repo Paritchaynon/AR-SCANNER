@@ -383,11 +383,29 @@
 .character-sheet .char-name { margin:0; text-align:center; }
 .encounter-card .char-close-btn { z-index:6; }
 .turntable-viewer .model-spark { top:52%; left:58%; width:44px; height:44px; border:0; background:transparent; color:#fff6bb; font-size:26px; text-shadow:0 0 4px #68401c,0 0 10px #efbb65; opacity:0; transform:scale(.84); pointer-events:none; transition:opacity 260ms ease,transform 320ms var(--motion-out); }
-.turntable-viewer.is-ready .model-spark { opacity:1; transform:scale(1); pointer-events:auto; }
-.model-spark span { animation:model-glimmer 2s ease-in-out infinite; }
-@keyframes model-glimmer { 50% { opacity:.65; transform:scale(.77); } }
+.turntable-viewer.is-ready .model-spark {
+  opacity:1; transform:scale(1); pointer-events:auto;
+  animation: tap-reminder 6s linear infinite;
+}
+@keyframes tap-reminder {
+  0%, 32% { opacity:1; visibility:visible; }
+  40%, 92% { opacity:0; visibility:hidden; }
+  100% { opacity:1; visibility:visible; }
+}
+.model-spark svg {
+  fill:#52361f; filter:drop-shadow(0 1px 2px #281409);
+  animation: finger-tap 1s ease-in-out infinite;
+}
+@keyframes finger-tap {
+  0%, 70%, 100% { transform:translateY(0); }
+  40% { transform:translateY(4px) scale(.91); }
+}
+.turntable-viewer.is-ready .model-spark:focus-visible { animation:none; }
+@media(prefers-reduced-motion:reduce){
+  .turntable-viewer.is-ready .model-spark,.model-spark svg { animation:none; }
+}
 @starting-style { .character-sheet { transform:translateX(100%); } }
-@media(prefers-reduced-motion:reduce){.model-spark span,.character-sheet{animation:none}}
+@media(prefers-reduced-motion:reduce){.character-sheet{animation:none}}
 .char-modal-backdrop { --sheet-motion:480ms cubic-bezier(.32,0,.16,1); }
 .encounter-stage { transition:transform var(--sheet-motion), filter var(--sheet-motion); transform-origin:50% 35%; }
 .encounter-stage.inspecting { transform:translateX(-39%) scale(1.75); transform-origin:50% 35%; filter:brightness(.49); }
@@ -396,7 +414,6 @@
 .model-spark::before,.model-spark::after { content:""; position:absolute; inset:3px; z-index:-1; border-radius:50%; pointer-events:none; }
 .model-spark::before { background:radial-gradient(circle,#fff1acaa,#f8bd5350 42%,transparent 72%); animation:aura-breathe 2s ease-in-out infinite alternate; }
 .model-spark::after { border:1px solid #ffe4a0; box-shadow:0 0 10px #ffd57880; animation:aura-wave 2.2s ease-out infinite; }
-.turntable-viewer.is-orbiting .model-spark { opacity:0; transform:scale(.84); pointer-events:none; }
 .character-sheet .char-nav-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @keyframes aura-breathe { to { transform:scale(1.4); opacity:.6; } }
 @keyframes aura-wave { from { transform:scale(.55); opacity:.9; } to { transform:scale(1.6); opacity:0; } }
