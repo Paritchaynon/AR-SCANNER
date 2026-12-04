@@ -16,7 +16,13 @@
     "inspiration": "Flowering rice sheaf pattern, agile wildcat, and protective nature spirits.",
     "colorMeaning": "• Red: Vitality & courage\n• Gold: Sacred abundance\n• Emerald Green: Nature & hope"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "b123ee30cb03543faa27d701cc7abd0cb5e0ad860ef0811eb6341550eb54456d",
+      "count": 1,
+      "name": "รวงคำ1.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1
