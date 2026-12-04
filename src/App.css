@@ -947,7 +947,15 @@ body {
 
 /* Keep the camera inside the AR stacking context even when WebKit composites video separately. */
 .ar-container { isolation: isolate; overflow: hidden; }
-.ar-container > video { z-index: 0 !important; }
+.ar-container > video { z-index: 0 !important; opacity: 0; }
+.ar-container > video.camera-visible {
+  opacity: 1;
+  animation: camera-reveal 650ms ease-out;
+}
+@keyframes camera-reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ar-container > video.camera-visible { animation: none; }
+}
 .ar-container > a-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 @media (pointer: coarse) {
   .hud-frame-container .hud-dissolve {

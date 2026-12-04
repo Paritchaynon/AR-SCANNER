@@ -8,7 +8,6 @@ import { targetsConfig, scanTargets } from './config/targetsConfig';
 import IntroBookModal from './components/IntroBookModal';
 import CharacterDetailModal from './components/CharacterDetailModal';
 import cardFrameImg from './assets/hud/card-frame.png';
-import linesImg from './assets/hud/lines.png';
 
 // MindAR runs a synchronous tracking pass for every target during startup.
 // Targets with the same tracking tensor dimensions share the compiled kernels.
@@ -75,7 +74,6 @@ function App({ simulation = false }) {
   const [arEffectTargetId, setArEffectTargetId] = useState(null);
   const [captureOrigin, setCaptureOrigin] = useState(null);
   const captureStage = useRef(null);
-  const hudLines = useRef(null);
   const scene = useRef(null);
   const [showCharacterModal, setShowCharacterModal] = useState(false);
   const targetRefs = useRef([]);
@@ -166,6 +164,14 @@ function App({ simulation = false }) {
     let ready = false;
     let suspended = false;
     let watchdog;
+    const container = el.parentElement;
+    function revealCamera({ target }) {
+      if (target instanceof HTMLVideoElement && target.parentElement === container) {
+        target.classList.add('camera-visible');
+      }
+    }
+    container.addEventListener('loadeddata', revealCamera, true);
+    container.addEventListener('playing', revealCamera, true);
     const system = () => el.systems?.['mindar-image-system'];
     function suspend() {
       clearTimeout(watchdog);
@@ -207,6 +213,8 @@ function App({ simulation = false }) {
     window.addEventListener('pageshow', resume);
     return () => {
       clearTimeout(watchdog);
+      container.removeEventListener('loadeddata', revealCamera, true);
+      container.removeEventListener('playing', revealCamera, true);
       el.removeEventListener('arError', onError);
       el.removeEventListener('webglcontextlost', onError, true);
       el.removeEventListener('arReady', onReady);
@@ -215,49 +223,6 @@ function App({ simulation = false }) {
       window.removeEventListener('pageshow', resume);
     };
   }, [simulation, hasStartedApp]);
-
-  // Gyroscope / Pointer tracking for subtle line motion
-  useEffect(() => {
-    let animId;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-
-    const handleOrientation = (e) => {
-      if (e.gamma !== null && e.beta !== null) {
-        const clampedGamma = Math.max(-45, Math.min(45, e.gamma));
-        const clampedBeta = Math.max(-45, Math.min(45, e.beta - 45));
-        targetX = (clampedGamma / 45) * 16;
-        targetY = (clampedBeta / 45) * 16;
-      }
-    };
-
-    const handleMouseMove = (e) => {
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-      targetX = ((e.clientX - centerX) / centerX) * 16;
-      targetY = ((e.clientY - centerY) / centerY) * 16;
-    };
-
-    const updateMotion = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      if (hudLines.current) hudLines.current.style.transform =
-        `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
-      animId = requestAnimationFrame(updateMotion);
-    };
-
-    window.addEventListener('deviceorientation', handleOrientation);
-    window.addEventListener('mousemove', handleMouseMove);
-    animId = requestAnimationFrame(updateMotion);
-
-    return () => {
-      window.removeEventListener('deviceorientation', handleOrientation);
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animId);
-    };
-  }, []);
 
   return (
     <div className="app-container">
@@ -277,12 +242,7 @@ function App({ simulation = false }) {
           className={`hud-frame-img ${(introOpening || hasStartedApp) ? 'hud-dissolve' : ''}`} 
         />
         
-        <img 
-          src={linesImg} 
-          alt="Lanna Lines" 
-          className={`hud-lines-img hud-lines-glow ${(introOpening || hasStartedApp) ? 'hud-dissolve' : ''}`} 
-          ref={hudLines}
-        />
+
 
         <div className="hud-corner-glow"></div>
       </div>
