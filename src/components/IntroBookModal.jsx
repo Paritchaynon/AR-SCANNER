@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Sparkles, Compass, Eye, ArrowRight, X } from 'lucide-react';
+import { BookOpen, Compass, Eye, ArrowRight, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import './IntroBookModal.css';
 
@@ -54,7 +54,7 @@ export function IntroBookModal({ isOpen, onClose }) {
               {/* Header Title */}
               <div className="book-header">
                 <div className="book-emblem">
-                  <Sparkles size={24} className="emblem-sparkle" />
+                  <img src={`${import.meta.env.BASE_URL}khamlanna-logo.png`} alt="" className="book-logo" />
                 </div>
                 <h1 className="book-title">{t('introTitle')}</h1>
                 <p className="book-subtitle">{t('introSubtitle')}</p>
