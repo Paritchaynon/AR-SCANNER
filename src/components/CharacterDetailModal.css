@@ -481,3 +481,19 @@
 .for-info .close-strokes i { transform:translate(-1px,3px) rotate(45deg) scaleX(.65); }
 .for-info .close-strokes i + i { transform:translate(-1px,-3px) rotate(-45deg) scaleX(.65); }
 @media(prefers-reduced-motion:reduce){.encounter-close,.close-strokes i,.encounter-stage .char-meta{transition:none}}
+.character-turntable canvas { opacity: 0; }
+.character-turntable[data-model-state="ready"] canvas {
+  opacity: 1;
+  animation: model-appear 480ms ease-out;
+}
+@keyframes model-appear { from { opacity: 0; } to { opacity: 1; } }
+.model-load-progress {
+  display: block;
+  width: 88px;
+  height: 3px;
+  margin: 6px auto;
+  accent-color: #efc579;
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-turntable[data-model-state="ready"] canvas { animation: none; }
+}

@@ -3,31 +3,18 @@ import { BookOpen, Compass, Eye, ArrowRight, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import './IntroBookModal.css';
 
-export function IntroBookModal({ isOpen, onClose }) {
+export function IntroBookModal({ isOpen, onStart, onClose }) {
   const { t } = useTranslation();
   const [isFlipping, setIsFlipping] = useState(false);
 
   if (!isOpen) return null;
 
   const handleStart = async () => {
-    // Proactively prompt user for camera permission upon user interaction
-    try {
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        const stream = await navigator.mediaDevices.getUserMedia({ 
-          video: { facingMode: 'environment' } 
-        });
-        // Stop stream immediately so MindAR takes over the camera cleanly
-        stream.getTracks().forEach(track => track.stop());
-      }
-    } catch (err) {
-      console.warn('Camera permission prompt:', err);
-    }
-
     setIsFlipping(true);
-    // Page flip duration 900ms before dismissing modal
-    setTimeout(() => {
-      onClose();
-    }, 900);
+    onStart();
+    const pageTurn = new Promise(resolve => setTimeout(resolve, 900));
+    await pageTurn;
+    onClose();
   };
 
   return (
@@ -53,9 +40,6 @@ export function IntroBookModal({ isOpen, onClose }) {
 
               {/* Header Title */}
               <div className="book-header">
-                <div className="book-emblem">
-                  <img src={`${import.meta.env.BASE_URL}khamlanna-logo.png`} alt="" className="book-logo" />
-                </div>
                 <h1 className="book-title">{t('introTitle')}</h1>
                 <p className="book-subtitle">{t('introSubtitle')}</p>
                 <div className="gold-divider"></div>

@@ -26,6 +26,7 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
   const viewer = useRef(null);
   const mount = useRef(null);
   const resetView = useRef(null);
+  const [progress, setProgress] = useState(undefined);
   const [modelState, setModelState] = useState(modelUrl ? 'loading' : 'missing');
 
   function inspectModel() {
@@ -43,6 +44,7 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
       return undefined;
     }
 
+    setProgress(undefined);
     setModelState('loading');
     let renderer;
     try {
@@ -55,7 +57,7 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
     let disposed = false;
     let loadedScene = null;
     let mixer = null;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.matchMedia('(pointer: coarse)').matches ? 1.25 : 2));
     renderer.setSize(148, 132, false);
     host.appendChild(renderer.domElement);
 
@@ -131,7 +133,9 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
       };
       dialog.classList.add('is-ready');
       setModelState('ready');
-    }, undefined, () => {
+    }, event => {
+      if (!disposed && event.total > 0) setProgress(Math.min(1, event.loaded / event.total));
+    }, () => {
       if (!disposed) setModelState('failed');
     });
 
@@ -217,7 +221,7 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
         : null;
 
   return <div className="turntable-viewer" ref={viewer}>
-    <div className="character-turntable" ref={mount}
+    <div className="character-turntable" data-model-state={modelState} ref={mount}
       onPointerDownCapture={e => {
         tap.current = e.isPrimary && e.button === 0 ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
       }}
@@ -232,7 +236,9 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
         if (start?.id === e.pointerId && Math.hypot(e.clientX-start.x,e.clientY-start.y) <= 8) inspectModel();
       }}>
       {(!modelUrl || modelState === 'failed') && portrait && <img src={portrait} alt="" />}
-      {statusKey && <span className="turntable-status">{t(statusKey)}</span>}
+      {statusKey && <span className="turntable-status">{t(statusKey)}{modelState === 'loading' && (
+        <progress className="model-load-progress" max={1} value={progress} aria-label={t(statusKey)} />
+      )}</span>}
     </div>
     <button className="model-spark" onClick={inspectModel} aria-label={t('openCharacterInfo')}><span aria-hidden="true">✦</span></button>
   </div>;

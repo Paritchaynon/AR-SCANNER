@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, Scan, X, Maximize2, RotateCcw, Sparkles } from 'lucide-react';
 import './guardianField';
@@ -41,6 +41,8 @@ function App({ simulation = false }) {
   const { t, i18n } = useTranslation();
   
   // App Intro Modal State
+  const [scannerError, setScannerError] = useState(false);
+  const [introOpening, setIntroOpening] = useState(false);
   const [showIntroModal, setShowIntroModal] = useState(!simulation);
   const [hasStartedApp, setHasStartedApp] = useState(simulation);
 
@@ -135,8 +137,8 @@ function App({ simulation = false }) {
     return () => { clearTimeout(reveal); clearTimeout(timer); };
   }, [captureOrigin]);
 
-  useEffect(() => {
-    if (simulation) return;
+  useLayoutEffect(() => {
+    if (simulation || !hasStartedApp) return;
     const el = scene.current;
     let ready = false;
     let suspended = false;
@@ -152,21 +154,19 @@ function App({ simulation = false }) {
       suspended = false;
       const ar = system();
       const video = ar.video;
-      function restart() {
+      function requestRecovery() {
         if (document.hidden || !ready) return;
         ready = false;
-        ar.stop();
-        for (const anchor of ar.anchorEntities) anchor.el.updateWorldMatrix(null);
-        ar.start();
+        setScannerError(true);
       }
       if (video.srcObject?.getVideoTracks()[0]?.readyState !== 'live') {
-        restart();
+        requestRecovery();
         return;
       }
       const previousTime = video.currentTime;
       ar.unpause();
       watchdog = setTimeout(() => {
-        if (video.paused || video.currentTime === previousTime) restart();
+        if (video.paused || video.currentTime === previousTime) requestRecovery();
       }, 1200);
     }
     function onReady() {
@@ -175,18 +175,23 @@ function App({ simulation = false }) {
       else suspended = false;
     }
     const visibility = () => document.hidden ? suspend() : resume();
+    const onError = () => setScannerError(true);
+    el.addEventListener('arError', onError);
+    el.addEventListener('webglcontextlost', onError, true);
     el.addEventListener('arReady', onReady);
     document.addEventListener('visibilitychange', visibility);
     window.addEventListener('pagehide', suspend);
     window.addEventListener('pageshow', resume);
     return () => {
       clearTimeout(watchdog);
+      el.removeEventListener('arError', onError);
+      el.removeEventListener('webglcontextlost', onError, true);
       el.removeEventListener('arReady', onReady);
       document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('pagehide', suspend);
       window.removeEventListener('pageshow', resume);
     };
-  }, [simulation]);
+  }, [simulation, hasStartedApp]);
 
   // Gyroscope / Pointer tracking for subtle line motion
   useEffect(() => {
@@ -237,6 +242,7 @@ function App({ simulation = false }) {
       {/* Intro Book Modal (Opens on launch, flips like a book to reveal app) */}
       <IntroBookModal 
         isOpen={showIntroModal} 
+        onStart={() => setIntroOpening(true)}
         onClose={handleCloseIntro} 
       />
 
@@ -245,13 +251,13 @@ function App({ simulation = false }) {
         <img 
           src={cardFrameImg} 
           alt="Lanna AR Frame" 
-          className={`hud-frame-img ${hasStartedApp ? 'hud-dissolve' : ''}`} 
+          className={`hud-frame-img ${(introOpening || hasStartedApp) ? 'hud-dissolve' : ''}`} 
         />
         
         <img 
           src={linesImg} 
           alt="Lanna Lines" 
-          className={`hud-lines-img hud-lines-glow ${hasStartedApp ? 'hud-dissolve' : ''}`} 
+          className={`hud-lines-img hud-lines-glow ${(introOpening || hasStartedApp) ? 'hud-dissolve' : ''}`} 
           ref={hudLines}
         />
 
@@ -313,7 +319,11 @@ function App({ simulation = false }) {
       )}
 
       {/* AR Scene with Multi-target Support & 2D Hologram in 3D space */}
-      <div className="ar-container">
+      {scannerError && <div className="scanner-recovery" role="alert">
+        <p>{t('scannerInterrupted')}</p>
+        <button onClick={() => window.location.reload()}>{t('scannerRetry')}</button>
+      </div>}
+      {hasStartedApp && <div className="ar-container">
         <a-scene ref={scene}
           mindar-image={simulation ? undefined : `imageTargetSrc: ${import.meta.env.BASE_URL}scanner-targets.mind; autoStart: true; uiLoading: no; uiScanning: no`}
           color-space="sRGB"
@@ -322,16 +332,7 @@ function App({ simulation = false }) {
           xr-mode-ui="enabled: false"
           device-orientation-permission-ui="enabled: false"
         >
-          <a-assets>
-            {targetsConfig.map(t => (
-              <img 
-                key={`asset-${t.id}`} 
-                id={`img-${t.id}`} 
-                src={t.data.image}
-                crossOrigin="anonymous" 
-              />
-            ))}
-          </a-assets>
+
 
           <a-camera wasd-controls="enabled: false" position="0 0 0" look-controls="enabled: false"></a-camera>
 
@@ -347,7 +348,7 @@ function App({ simulation = false }) {
             </a-entity>
           ))}
         </a-scene>
-      </div>
+      </div>}
 
       {/* Landscape Lock Overlay */}
       <div className="landscape-overlay">

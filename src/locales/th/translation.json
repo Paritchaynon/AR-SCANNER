@@ -1,4 +1,5 @@
 {
+  "scannerInterrupted": "กล้องหรือตัวสแกนหยุดทำงาน ตรวจสิทธิ์กล้องแล้วลองอีกครั้ง", "scannerRetry": "กลับหน้าเริ่มต้น",
   "openCharacterInfo": "ดูข้อมูลตัวละคร",
   "returnToCharacter": "กลับไปดูตัวละคร",
   "viewModel": "ดูโมเดลเต็มจอ",

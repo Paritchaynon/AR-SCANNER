@@ -1,4 +1,5 @@
 {
+  "scannerInterrupted": "The camera or scanner stopped. Check camera access and try again.", "scannerRetry": "Return to start",
   "openCharacterInfo": "Character details",
   "returnToCharacter": "Back to character",
   "viewModel": "View full model",
