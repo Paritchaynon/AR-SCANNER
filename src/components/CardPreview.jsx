@@ -59,6 +59,7 @@ export default function CardPreview({ image, backImage, name, origin, onOpenChan
   }, [open]);
 
   function pointerDown(event) {
+    event.currentTarget.dataset.dragging = "true";
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.current.size === 1) {
@@ -74,7 +75,7 @@ export default function CardPreview({ image, backImage, name, origin, onOpenChan
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.current.size === 1 && gesture.current?.x !== undefined) {
       const start = gesture.current;
-      setRotation({ x: Math.max(-38, Math.min(38, start.rx - (event.clientY - start.y) * .45)), y: start.ry + (event.clientX - start.x) * .55 });
+      setRotation({ x: Math.max(-38, Math.min(38, start.rx - (event.clientY - start.y) * .45)), y: start.ry + (event.clientX - start.x) * .85 });
     } else if (pointers.current.size === 2 && gesture.current?.distance) {
       const [a, b] = [...pointers.current.values()];
       const distance = Math.hypot(a.x - b.x, a.y - b.y);
@@ -84,6 +85,7 @@ export default function CardPreview({ image, backImage, name, origin, onOpenChan
 
   function pointerUp(event) {
     pointers.current.delete(event.pointerId);
+    if (!pointers.current.size) delete event.currentTarget.dataset.dragging;
     gesture.current = null;
     if (pointers.current.size === 1) {
       const [point] = pointers.current.values();
@@ -100,9 +102,9 @@ export default function CardPreview({ image, backImage, name, origin, onOpenChan
       <div className="card-preview-panel">
         <span ref={destination} className="card-preview-close" aria-hidden="true" />
         <p className="card-preview-title">{name}</p>
-        <div className="card-preview-stage" onWheel={event => { event.preventDefault(); setZoom(value => Math.max(.65, Math.min(2.2, value - event.deltaY * .001))); }}>
+        <div className="card-preview-stage" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp} onWheel={event => { event.preventDefault(); setZoom(value => Math.max(.65, Math.min(2.2, value - event.deltaY * .001))); }}>
           <div className="card-preview-arrival">
-            <div className="card-preview-object" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}
+            <div className="card-preview-object" 
               style={{'--card-zoom': zoom, '--card-rotate-x': `${rotation.x}deg`, '--card-rotate-y': `${rotation.y}deg`}}>
               <div className="card-preview-face card-preview-front"><img src={image} alt={`ด้านหน้าการ์ด ${name}`} draggable="false" /></div>
               <div className="card-preview-face card-preview-reverse" aria-label="ด้านหลังลายการ์ด">{backImage ? <img src={backImage} alt={`ด้านหลังการ์ด ${name}`} draggable="false" /> : <><span className="card-reverse-mark">✦</span><span className="card-reverse-name">{name}</span><span className="card-reverse-mark">✦</span></>}</div>

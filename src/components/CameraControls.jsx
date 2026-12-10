@@ -4,8 +4,7 @@ export default function CameraControls({ video, thai }) {
   const track = video.srcObject?.getVideoTracks()[0];
   const caps = track?.getCapabilities?.() || {};
   const range = caps.zoom;
-  const [zoom, setZoom] = useState(() => track?.getSettings().zoom);
-  const [busy, setBusy] = useState(false);
+  const min = range?.min, max = range?.max, step = range?.step;
   const [notice, setNotice] = useState('');
   const [point, setPoint] = useState(null);
   const modes = caps.focusMode || [];
@@ -48,28 +47,53 @@ export default function CameraControls({ video, thai }) {
     return () => clearTimeout(timer);
   }, [point, notice]);
 
-  async function changeZoom(value) {
-    setBusy(true);
-    try {
-      await track.applyConstraints({ advanced: [{ zoom: value }] });
-      const actual = track.getSettings().zoom;
-      if (!Number.isFinite(actual) || Math.abs(actual - value) > (range.step || 0.01) / 2) throw Error();
-      setZoom(actual);
-      setNotice('');
-    } catch {
-      setNotice(thai ? 'กล้องปรับซูมไม่ได้' : 'Camera could not change zoom');
-    } finally {
-      setBusy(false);
+  useEffect(() => {
+    if (!(max > min)) return;
+    const surface = video.parentElement;
+    let initialDistance = 0, initialZoom = 1;
+    let latest = null, applying = false, active = true;
+    function distance(touches) {
+      return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
     }
-  }
+    async function applyLatest() {
+      if (applying) return;
+      applying = true;
+      try {
+        while (active && latest !== null && track.readyState === 'live') {
+          const value = latest;
+          latest = null;
+          await track.applyConstraints({ advanced: [{ zoom: value }] });
+        }
+      } catch {
+        if (active) setNotice(thai ? 'กล้องปรับซูมไม่ได้' : 'Camera could not change zoom');
+      } finally { applying = false; }
+    }
+    function start(event) {
+      if (event.touches.length !== 2) { initialDistance = 0; return; }
+      event.preventDefault();
+      initialDistance = distance(event.touches);
+      initialZoom = track.getSettings().zoom ?? min;
+    }
+    function move(event) {
+      if (!initialDistance || event.touches.length !== 2) return;
+      event.preventDefault();
+      const raw = initialZoom * distance(event.touches) / initialDistance;
+      latest = Math.min(max, Math.max(min, step ? min + Math.round((raw - min) / step) * step : raw));
+      applyLatest();
+    }
+    function end(event) {
+      if (initialDistance && event.cancelable) event.preventDefault();
+      initialDistance = 0;
+    }
+    const listeners = { touchstart:start, touchmove:move, touchend:end, touchcancel:end };
+    for (const [type, handler] of Object.entries(listeners)) surface.addEventListener(type, handler, { passive:false });
+    return () => {
+      active = false;
+      for (const [type, handler] of Object.entries(listeners)) surface.removeEventListener(type, handler);
+    };
+  }, [video, track, min, max, step, thai]);
 
   return <>
-    {range?.max > range?.min && Number.isFinite(zoom) && <label className="lang-toggle">
-      {thai ? 'ซูม' : 'Zoom'} {Number(zoom.toFixed(2))}×
-      <input aria-label={thai ? 'ซูมกล้อง' : 'Camera zoom'} type="range" style={{ width: '5rem' }}
-        min={range.min} max={range.max} step={range.step || 'any'} value={zoom} disabled={busy}
-        onChange={event => changeZoom(Number(event.target.value))} />
-    </label>}
     {(notice || canPoint) && <small role="status" style={{ position: 'absolute', right: 16, top: 'calc(4rem + env(safe-area-inset-top))', pointerEvents: 'none', background: '#211e19cc', color: 'white', padding: '4px 8px', borderRadius: 8 }}>
       {notice || (thai ? 'แตะภาพเพื่อโฟกัส' : 'Tap to focus')}
     </small>}
