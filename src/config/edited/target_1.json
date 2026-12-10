@@ -1,5 +1,7 @@
 {
-  "model": "models/12e56d0fcda83068e1924b73cb174e37b590910e6a01ad62038945f8b637a470.glb",
+  "model": "",
+  "card": "",
+  "cardBack": "",
   "th": {
     "name": "รวงคำ (Ruangkham)",
     "title": "รวงคำ (Ruangkham)",
@@ -41,6 +43,11 @@
       "hash": "a485b9ccd0a6609343390f27c8b305c352cb072c8ac7318a6d20f2be9b705146",
       "count": 2,
       "name": "Ruangkham Test.mind"
+    },
+    {
+      "hash": "9a089e5fcf23a83781d9558d33396804b17a37085cdaa65d97f3e5a2c34fc822",
+      "count": 3,
+      "name": "ruangkham more.mind"
     }
   ],
   "complete": false,

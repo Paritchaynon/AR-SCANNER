@@ -1,5 +1,7 @@
 {
   "model": "models/42535437a17533fb76ca1743e0278bd93a71d6bb502511d55a0b62a328e9dcc1.glb",
+  "card": "",
+  "cardBack": "",
   "th": {
     "name": "ยามคำ (Yam Kham)",
     "title": "ยามคำ (Yam Kham)",
@@ -21,6 +23,11 @@
       "hash": "504b9453268f89b51a7f0ff9b1de9564e3147db2b1a1be07d1eb447aea201bed",
       "count": 29,
       "name": "YamKham.mind"
+    },
+    {
+      "hash": "8f9465381f436feb9022601c765a996dc13195cdfbb5383707e9130da302e4f2",
+      "count": 2,
+      "name": "yamkham more.mind"
     }
   ],
   "complete": false,

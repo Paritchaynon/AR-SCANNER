@@ -1,5 +1,7 @@
 {
   "model": "models/e2cfb49c22be0f6bdfebfff85fbeba3a4df35051c4de72078416c81d1446d5d4.glb",
+  "card": "",
+  "cardBack": "",
   "th": {
     "name": "บาบัว (Babua)",
     "title": "บาบัว (Babua)",
@@ -21,6 +23,11 @@
       "hash": "b24b58d4f36948b0be7b9f7a959f180e7b27342c5527c0bb8844df4d0cac96c3",
       "count": 1,
       "name": "Babua Test.mind"
+    },
+    {
+      "hash": "42eee4788d005b3dfcba4d0987254587bb9458c0286df0af8b2a13a87a44bd20",
+      "count": 3,
+      "name": "babua more.mind"
     }
   ],
   "complete": false,

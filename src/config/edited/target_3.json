@@ -1,5 +1,7 @@
 {
   "model": "models/8aad2b81134b19599bf8eda293cc814ee929161f3f7c7d2d0cb994a9c2686e78.glb",
+  "card": "",
+  "cardBack": "",
   "th": {
     "name": "ษาคำ (Saa Kham)",
     "title": "ษาคำ (Saa Kham)",
@@ -21,6 +23,11 @@
       "hash": "68a2965c79b161b6dfe72716fca3db24885cd8e238d07eb1f4b849e7a082b55d",
       "count": 30,
       "name": "Saa Kham no bg.mind"
+    },
+    {
+      "hash": "08ec19b2ad742ce7b2f4f5f8fa01d1921aa5ab579ff4c320e62e999657bd9c25",
+      "count": 3,
+      "name": "Saakham more.mind"
     }
   ],
   "complete": false,
