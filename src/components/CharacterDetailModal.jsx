@@ -6,14 +6,19 @@ import CharacterTurntable from './CharacterTurntable';
 
 function focusSheetHeading(node) { node?.focus({ preventScroll: true }); }
 
+import CardPreview from './CardPreview';
+
 export function CharacterDetailModal({ character, onClose, isGatheringParticles }) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('story'); // 'story' | 'concept' | 'inspiration' | 'colorMeaning'
 
   const [closing, setClosing] = useState(false);
+  const infoBackButton = React.useRef(null);
   const stage = React.useRef(null);
   const [details, setDetails] = useState(false);
   const [detailsClosing, setDetailsClosing] = useState(false);
+  const [cardViewerOpen, setCardViewerOpen] = useState(false);
+  const [cardCloseSignal, requestCardClose] = useState(0);
 
 
 
@@ -34,6 +39,10 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
   }, [details, character?.id]);
 
   function dismiss() {
+    if (cardViewerOpen) {
+      requestCardClose(value => value + 1);
+      return;
+    }
     if (details) {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setDetails(false);
@@ -75,6 +84,8 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
     >
         {/* Close Button */}
         <button 
+          ref={infoBackButton}
+          style={{visibility: cardViewerOpen ? "hidden" : undefined}}
           className={"char-close-btn encounter-close" + (details && !detailsClosing ? " for-info" : "")} 
           onClick={(e) => {
             e.stopPropagation();
@@ -129,6 +140,8 @@ export function CharacterDetailModal({ character, onClose, isGatheringParticles 
         >
         <h2 className="char-name" tabIndex={-1} ref={focusSheetHeading}>{charData.name}</h2>
         {/* Information Category Navigation Tabs */}
+        {character.card && <CardPreview origin={infoBackButton} image={character.card} backImage={character.cardBack} name={charData.name}
+          onOpenChange={setCardViewerOpen} closeSignal={cardCloseSignal} />}
         <div className="char-nav-tabs">
           <button 
             className={`char-tab-btn ${activeTab === 'story' ? 'active' : ''}`}

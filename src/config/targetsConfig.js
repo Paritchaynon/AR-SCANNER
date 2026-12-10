@@ -26,8 +26,12 @@ export const targetsConfig = Object.entries(characterDb)
       speed: editedTargets[id]?.speed ?? 1,
       ...editedTargets[id]?.th,
       modelFile: editedTargets[id]?.model ?? data.model,
+      cardBackFile: editedTargets[id]?.cardBack ?? data.cardBack ?? '',
+      cardBack: resolveModelUrl(editedTargets[id]?.cardBack ?? data.cardBack),
+      cardFile: editedTargets[id]?.card ?? data.card ?? '',
       image: portraits[data.image] || data.image,
       model: resolveModelUrl(editedTargets[id]?.model ?? data.model),
+      card: resolveModelUrl(editedTargets[id]?.card ?? data.card),
     },
   }))
   .sort((a, b) => a.index - b.index);

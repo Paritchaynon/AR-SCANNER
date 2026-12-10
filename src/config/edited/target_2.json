@@ -16,7 +16,13 @@
     "inspiration": "Lanna lotus and floral vine motifs, friendly nature spirit.",
     "colorMeaning": "• Emerald: Life force\n• Gold: Cultural heritage\n• Peach-Pink: Warmth & friendliness"
   },
-  "minds": [],
+  "minds": [
+    {
+      "hash": "b4fe41a74e195aca38d81767ea160a922ce4aadec4677e1308c572342911de60",
+      "count": 3,
+      "name": "phuekkham more.mind"
+    }
+  ],
   "complete": false,
   "animate": true,
   "speed": 1
