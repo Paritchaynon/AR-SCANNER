@@ -142,7 +142,7 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
       if (!width || !height) return;
       let left = 0, top = 0;
       const stage = dialog.closest('.encounter-stage');
-      const expanded = !dialog.closest('[inert]') || stage?.classList.contains('morphing-out');
+      const expanded = backdrop && (!dialog.closest('[inert]') || stage?.classList.contains('morphing-out'));
       if (expanded) {
         for (let el = host; el && el !== backdrop; el = el.offsetParent) {
           left += el.offsetLeft;
@@ -159,10 +159,12 @@ export default function CharacterTurntable({ portrait, modelUrl, scale, animate 
     }
     const resize = new ResizeObserver(fitCanvas);
     resize.observe(host);
-    resize.observe(backdrop);
-    resize.observe(host.closest('.encounter-card'));
+    if (backdrop) {
+      resize.observe(backdrop);
+      resize.observe(host.closest('.encounter-card'));
+    }
     const stageObserver = new MutationObserver(fitCanvas);
-    stageObserver.observe(host.closest('.encounter-stage'), { attributes: true, attributeFilter: ['class'] });
+    if (backdrop) stageObserver.observe(host.closest('.encounter-stage'), { attributes: true, attributeFilter: ['class'] });
     fitCanvas();
     let last = performance.now();
     renderer.setAnimationLoop(() => {

@@ -1,10 +1,11 @@
+import { enterCollection } from './collectionNavigation';
 import React, { useState } from 'react';
 import { BookOpen, Compass, Eye, ArrowRight, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import './IntroBookModal.css';
 
 export function IntroBookModal({ isOpen, onStart, onClose }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isFlipping, setIsFlipping] = useState(false);
 
   if (!isOpen) return null;
@@ -70,6 +71,7 @@ export function IntroBookModal({ isOpen, onStart, onClose }) {
 
               {/* Action Button */}
               <div className="book-footer">
+                <a className="collection-link" href="?collection" onClick={enterCollection}>{i18n.language.startsWith('th') ? 'สารบัญตัวละคร' : 'Collection'}</a>
                 <button 
                   className="start-book-btn" 
                   onClick={handleStart}

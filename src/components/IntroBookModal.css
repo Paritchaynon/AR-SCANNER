@@ -265,3 +265,5 @@
 .book-container { transition-timing-function: var(--motion-in-out); }
 .start-book-btn { transition: transform 230ms var(--motion-out), background-color 230ms ease, box-shadow 230ms ease; }
 @keyframes book-arrive { from { opacity: 0; } }
+.book-footer .collection-link { display:inline-block;color:#f4d696;margin:6px 12px;text-underline-offset:4px; }
+.book-title { font-family:inherit; }

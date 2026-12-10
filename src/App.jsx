@@ -1,3 +1,4 @@
+import { enterCollection } from './components/collectionNavigation';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, Scan, X, Maximize2, RotateCcw, Sparkles } from 'lucide-react';
@@ -258,6 +259,7 @@ function App({ simulation = false }) {
       <div className="ui-layer">
         <header className="header">
           <div className="header-actions">
+            <a className="lang-toggle" href="?collection" onClick={enterCollection}>{i18n.language.startsWith('th') ? 'สารบัญตัวละคร' : 'Collection'}</a>
             {cameraVideo && !scannerError && !arEffectTargetId && !showCharacterModal && <CameraControls video={cameraVideo} thai={i18n.language.startsWith('th')} />}
             <button className="fullscreen-btn" onClick={handleFullscreen} aria-label="Fullscreen">
               <Maximize2 size={16} />
