@@ -5,6 +5,7 @@ import './guardianField';
 import 'mind-ar/dist/mindar-image-aframe.prod.js';
 import './App.css';
 import { targetsConfig, scanTargets } from './config/targetsConfig';
+import CameraControls from './components/CameraControls';
 import IntroBookModal from './components/IntroBookModal';
 import CharacterDetailModal from './components/CharacterDetailModal';
 import cardFrameImg from './assets/hud/card-frame.png';
@@ -75,6 +76,7 @@ function App({ simulation = false }) {
   const [captureOrigin, setCaptureOrigin] = useState(null);
   const captureStage = useRef(null);
   const scene = useRef(null);
+  const [cameraVideo, setCameraVideo] = useState(null);
   const [showCharacterModal, setShowCharacterModal] = useState(false);
   const targetRefs = useRef([]);
   const detectionLocked = useRef(false);
@@ -199,6 +201,7 @@ function App({ simulation = false }) {
       }, 1200);
     }
     function onReady() {
+      setCameraVideo(system()?.video || null);
       ready = true;
       if (document.hidden) queueMicrotask(suspend);
       else suspended = false;
@@ -255,6 +258,7 @@ function App({ simulation = false }) {
       <div className="ui-layer">
         <header className="header">
           <div className="header-actions">
+            {cameraVideo && !scannerError && !arEffectTargetId && !showCharacterModal && <CameraControls video={cameraVideo} thai={i18n.language.startsWith('th')} />}
             <button className="fullscreen-btn" onClick={handleFullscreen} aria-label="Fullscreen">
               <Maximize2 size={16} />
             </button>
