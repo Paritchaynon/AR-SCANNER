@@ -11,6 +11,7 @@ export default defineConfig(async ({ command }) => {
     : []
   return {
   base: '/AR-SCANNER/',
+  optimizeDeps: { include: ['onnxruntime-web/wasm'] },
   plugins: [
     react(), ...localPlugins, mindBundlePlugin()
   ],

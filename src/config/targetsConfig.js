@@ -1,3 +1,4 @@
+import conflicts from './mindConflicts.json';
 import { editedTargets } from './editedTargets';
 import catalog from './character_database.json?raw';
 
@@ -42,11 +43,15 @@ if (targetsConfig.some((target, index) => target.index !== index)) {
 
 export const scanTargets = targetsConfig.filter(target => target.originalImage)
   .map(target => ({ ...target, scanIndex: target.index }));
+// Preserve every compiled anchor index. Only suppress a duplicate while both owners are present.
+const ambiguous = conflicts.filter(pair => pair.every(({id,file}) =>
+  targetsConfig.find(t=>t.id===id)?.minds.some(m=>m.hash===file))).flat();
 let nextIndex = __BASE_MIND_COUNT__;
 for (const target of targetsConfig) {
   for (const source of target.minds) {
     for (let image = 0; image < source.count; image++) {
-      scanTargets.push({ ...target, scanIndex: nextIndex++ });
+      const conflict = ambiguous.some(a=>a.file===source.hash && a.n===image && a.id===target.id);
+      scanTargets.push({ ...target, scanIndex: nextIndex++, conflict });
     }
   }
 }

@@ -1,3 +1,6 @@
+import {createScanDecision} from './scanDecision';
+import { gate, traceScan } from './scanDebug';
+import YoloScanner from './YoloScanner';
 import { enterCollection } from './components/collectionNavigation';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -80,6 +83,7 @@ function App({ simulation = false }) {
   const [cameraVideo, setCameraVideo] = useState(null);
   const [showCharacterModal, setShowCharacterModal] = useState(false);
   const targetRefs = useRef([]);
+  const onDetect = useRef(null);
   const detectionLocked = useRef(false);
   const revealTimer = useRef(null);
 
@@ -106,6 +110,7 @@ function App({ simulation = false }) {
         .find(el => el?.dataset.previewTarget === activeTarget.id)
         ?.dispatchEvent(new Event('targetLost'));
     }
+    setIsTracking(false);
     detectionLocked.current = false;
   };
 
@@ -116,23 +121,36 @@ function App({ simulation = false }) {
 
   useEffect(() => {
     if (!hasStartedApp) return;
+    // Both detectors share the same lock, reveal animation and character data.
+    const reveal = (target, source, origin) => {
+      if (document.hidden || detectionLocked.current) return;
+      detectionLocked.current = true;
+      traceScan('opened', source+' · '+target.data.name+' ('+target.id+')');
+      setIsTracking(true);
+      setActiveTarget({ ...target.data, id: target.id });
+      setArEffectTargetId(target.id);
+      revealTimer.current = setTimeout(() => setCaptureOrigin(origin?.() || {}), 900);
+    };
+    const decision = createScanDecision({
+      mode:gate, open:reveal, notify:message=>traceScan('conflict', message)
+    });
+    onDetect.current = decision.yolo;
+    document.addEventListener('visibilitychange',decision.reset);
     const cleanups = targetRefs.current.flatMap((el, index) => {
       if (!el) return [];
       const target = anchors[index];
       let lastOrigin = null;
       function found() {
-        if (document.hidden) return;
-        setIsTracking(true);
-        if (detectionLocked.current) return;
-        detectionLocked.current = true;
         lastOrigin = null;
-        setActiveTarget({ ...target.data, id: target.id, image: target.data.image });
-        setArEffectTargetId(target.id);
-        revealTimer.current = setTimeout(() => {
-          setCaptureOrigin(projectedOrigin(el, captureStage.current) || lastOrigin || {});
-        }, 900);
+        const origin = () => projectedOrigin(el, captureStage.current) || lastOrigin;
+        if (simulation) return reveal(target,'Preview',origin);
+        if (document.hidden || detectionLocked.current) return;
+        traceScan('mind',{index:target.scanIndex,id:target.id,conflict:target.conflict});
+        decision.found(target,origin);
       }
       const lost = () => {
+        if (!simulation) traceScan('lost',target.scanIndex);
+        decision.lost(target);
         lastOrigin = projectedOrigin(el, captureStage.current) || lastOrigin;
         setIsTracking(false);
       };
@@ -145,6 +163,9 @@ function App({ simulation = false }) {
       }];
     });
     return () => {
+      onDetect.current = null;
+      decision.reset();
+      document.removeEventListener('visibilitychange',decision.reset);
       cleanups.forEach(cleanup => cleanup());
       clearTimeout(revealTimer.current);
     };
@@ -306,6 +327,8 @@ function App({ simulation = false }) {
           onClose={handleCloseCharacterModal}
         />
       )}
+
+      {cameraVideo && !scannerError && <YoloScanner video={cameraVideo} locked={detectionLocked} onDetect={onDetect} />}
 
       {/* AR Scene with Multi-target Support & 2D Hologram in 3D space */}
       {scannerError && <div className="scanner-recovery" role="alert">

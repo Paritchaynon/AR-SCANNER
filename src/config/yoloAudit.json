@@ -1,0 +1,992 @@
+{
+  "sha256": "a55539ebcafa257a19a41fc0de33191c26179e31b508c056b7d7e0f46dcc22ba",
+  "rows": [
+    {
+      "index": 0,
+      "id": "target_0",
+      "model": "models/4f45e06928cf9d26b708f1888f1822006596d66381e8e20ee5cc9072e86c8336.glb",
+      "sha256": "4f45e06928cf9d26b708f1888f1822006596d66381e8e20ee5cc9072e86c8336",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "drink": 58,
+        "Idel": 7,
+        "Lion_Jamp": 7,
+        "Lion_Still_up.001": 7,
+        "Lion_Still_up": 7,
+        "Walk_Bake": 7,
+        "walkcycle": 7
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 20,
+      "wrong": [],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "drink",
+          "time": 0.36,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "drink",
+          "time": 2.37,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "Idel",
+          "time": 0.69,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "drink",
+          "time": 3.13,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 8,
+      "mindCount": 14,
+      "mindWrong": [],
+      "extra": 48,
+      "dim": 260,
+      "previous": 20,
+      "portrait": {
+        "hits": 18,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 18,
+        "wrong": []
+      }
+    },
+    {
+      "index": 1,
+      "id": "target_1",
+      "model": "models/651e517e51797b4b0547108843b15492cc2daa6ae962657831e0d0eba91daea7.glb",
+      "sha256": "651e517e51797b4b0547108843b15492cc2daa6ae962657831e0d0eba91daea7",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Cat_Drink": 59,
+        "Cat_jump": 9,
+        "Cat_Sit": 8,
+        "Cat_Still.": 8,
+        "Cat_Sit.001": 8,
+        "Catwarlk": 8
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 18,
+      "wrong": [],
+      "misses": 2,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Cat_Drink",
+          "time": 0.66,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Cat_Drink",
+          "time": 4.37,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "Cat_jump",
+          "time": 1.7,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Cat_Drink",
+          "time": 5.78,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 74,
+      "mindCount": 78,
+      "mindWrong": [],
+      "extra": 72,
+      "dim": 260,
+      "previous": 19,
+      "portrait": {
+        "hits": 18,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 18,
+        "wrong": []
+      }
+    },
+    {
+      "index": 2,
+      "id": "target_2",
+      "model": "models/87b83cd11deb3aceda4009a7b8d175109145c520869e1e3cd6858bae339dff6b.glb",
+      "sha256": "87b83cd11deb3aceda4009a7b8d175109145c520869e1e3cd6858bae339dff6b",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Fairy_RigAction_Fly": 100
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 20,
+      "wrong": [],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Fairy_RigAction_Fly",
+          "time": 0.22,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Fairy_RigAction_Fly",
+          "time": 1.46,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "Fairy_RigAction_Fly",
+          "time": 0.69,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Fairy_RigAction_Fly",
+          "time": 1.93,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 0,
+      "mindCount": 3,
+      "mindWrong": [],
+      "extra": 0,
+      "dim": 60,
+      "previous": 20,
+      "portrait": {
+        "hits": 18,
+        "wrong": [
+          3
+        ]
+      },
+      "oldPortrait": {
+        "hits": 12,
+        "wrong": [
+          3
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "id": "target_3",
+      "model": "models/6a8f19e2116c925523e84d2308bb66a44d6dd999e1f811f244b0ccd719e6d53d.glb",
+      "sha256": "6a8f19e2116c925523e84d2308bb66a44d6dd999e1f811f244b0ccd719e6d53d",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Leaf_Ac": 100
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 20,
+      "wrong": [],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Leaf_Ac",
+          "time": 0.22,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Leaf_Ac",
+          "time": 1.46,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "Leaf_Ac",
+          "time": 0.69,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Leaf_Ac",
+          "time": 1.93,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 6,
+      "mindCount": 9,
+      "mindWrong": [
+        7
+      ],
+      "extra": 72,
+      "dim": 60,
+      "previous": 20,
+      "portrait": {
+        "hits": 20,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 20,
+        "wrong": []
+      }
+    },
+    {
+      "index": 4,
+      "id": "target_4",
+      "model": "models/1cfeae3b976481cfcef84b7f57bf7a2a5adcd6400e9675e997457de7b431aa8e.glb",
+      "sha256": "1cfeae3b976481cfcef84b7f57bf7a2a5adcd6400e9675e997457de7b431aa8e",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Evil_jump": 75,
+        "rigAction": 25
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 20,
+      "wrong": [],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Evil_jump",
+          "time": 0.11,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Evil_jump",
+          "time": 0.73,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "rigAction",
+          "time": 0.36,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Evil_jump",
+          "time": 0.96,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 2,
+      "mindCount": 4,
+      "mindWrong": [],
+      "extra": 0,
+      "dim": 60,
+      "previous": 20,
+      "portrait": {
+        "hits": 20,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 16,
+        "wrong": []
+      }
+    },
+    {
+      "index": 5,
+      "id": "target_5",
+      "model": "models/034d4714f3158ad8cbcbba0aafc8378e875a29c7c94d443e476d7bbc6f6c5b3a.glb",
+      "sha256": "034d4714f3158ad8cbcbba0aafc8378e875a29c7c94d443e476d7bbc6f6c5b3a",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Action_กระเบนร่อน": 75,
+        "ปลากระเบน__RigAction_fly": 25
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 19,
+      "wrong": [],
+      "misses": 1,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Action_กระเบนร่อน",
+          "time": 0.48,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Action_กระเบนร่อน",
+          "time": 3.19,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "ปลากระเบน__RigAction_fly",
+          "time": 0.69,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Action_กระเบนร่อน",
+          "time": 4.22,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 6,
+      "mindCount": 6,
+      "mindWrong": [],
+      "extra": 72,
+      "dim": 60,
+      "previous": 18,
+      "portrait": {
+        "hits": 16,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 16,
+        "wrong": []
+      }
+    },
+    {
+      "index": 6,
+      "id": "target_6",
+      "model": "models/1928ad6f5b1e08325b7a879786b29f20fd020b4876f1df94065320ee2d9a356d.glb",
+      "sha256": "1928ad6f5b1e08325b7a879786b29f20fd020b4876f1df94065320ee2d9a356d",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Armature_Fish_Swim": 100
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 20,
+      "wrong": [],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Armature_Fish_Swim",
+          "time": 0.22,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Armature_Fish_Swim",
+          "time": 1.46,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "Armature_Fish_Swim",
+          "time": 0.69,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Armature_Fish_Swim",
+          "time": 1.93,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 6,
+      "mindCount": 6,
+      "mindWrong": [],
+      "extra": 72,
+      "dim": 60,
+      "previous": 20,
+      "portrait": {
+        "hits": 20,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 20,
+        "wrong": []
+      }
+    },
+    {
+      "index": 7,
+      "id": "target_7",
+      "model": "models/96152681bc48ab3cec01a514ed2f74987434c29e315fc8da03b44eca87b52f02.glb",
+      "sha256": "96152681bc48ab3cec01a514ed2f74987434c29e315fc8da03b44eca87b52f02",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Animation": 100
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 20,
+      "wrong": [],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Animation",
+          "time": 0.22,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Animation",
+          "time": 1.46,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "Animation",
+          "time": 0.69,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Animation",
+          "time": 1.93,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 34,
+      "mindCount": 36,
+      "mindWrong": [],
+      "extra": 72,
+      "dim": 60,
+      "previous": 19,
+      "portrait": {
+        "hits": 16,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 18,
+        "wrong": []
+      }
+    },
+    {
+      "index": 8,
+      "id": "target_8",
+      "model": "models/7f86d1e6d174c2e6a8e4333b03a8178d84fa3ee4b215f0a0489d675ba9e88668.glb",
+      "sha256": "7f86d1e6d174c2e6a8e4333b03a8178d84fa3ee4b215f0a0489d675ba9e88668",
+      "still": 200,
+      "moving": 0,
+      "clips": {},
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 20,
+      "wrong": [],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": null,
+          "time": 0,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": null,
+          "time": 0,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": null,
+          "time": 0,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": null,
+          "time": 0,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 23,
+      "mindCount": 36,
+      "mindWrong": [],
+      "extra": 72,
+      "dim": 60,
+      "previous": 20,
+      "portrait": {
+        "hits": 20,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 19,
+        "wrong": []
+      }
+    },
+    {
+      "index": 9,
+      "id": "target_9",
+      "model": "models/08360dfa952cd194ecfc1b843565d243794e8304ce51eaf655c0f5b9b3c749ce.glb",
+      "sha256": "08360dfa952cd194ecfc1b843565d243794e8304ce51eaf655c0f5b9b3c749ce",
+      "still": 200,
+      "moving": 0,
+      "clips": {},
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 19,
+      "wrong": [],
+      "misses": 1,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": null,
+          "time": 0,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": null,
+          "time": 0,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": null,
+          "time": 0,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": null,
+          "time": 0,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 3,
+      "mindCount": 8,
+      "mindWrong": [],
+      "extra": 69,
+      "dim": 60,
+      "previous": 19,
+      "portrait": {
+        "hits": 17,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 15,
+        "wrong": []
+      }
+    },
+    {
+      "index": 10,
+      "id": "target_10",
+      "model": "models/5a2f66263ab11749eefb89bd4a3a9e2068c70fb2a6b77d4373c024fb0dbd926b.glb",
+      "sha256": "5a2f66263ab11749eefb89bd4a3a9e2068c70fb2a6b77d4373c024fb0dbd926b",
+      "still": 100,
+      "moving": 100,
+      "clips": {
+        "Animation": 100
+      },
+      "minPitch": -51.8,
+      "maxPitch": 75.3,
+      "hits": 19,
+      "wrong": [
+        5
+      ],
+      "misses": 0,
+      "examples": [
+        {
+          "n": 0,
+          "clip": null,
+          "time": 0,
+          "yaw": 0,
+          "pitch": 10
+        },
+        {
+          "n": 1,
+          "clip": null,
+          "time": 0,
+          "yaw": 138,
+          "pitch": -14
+        },
+        {
+          "n": 2,
+          "clip": null,
+          "time": 0,
+          "yaw": 275,
+          "pitch": 23
+        },
+        {
+          "n": 3,
+          "clip": null,
+          "time": 0,
+          "yaw": 53,
+          "pitch": 61
+        },
+        {
+          "n": 5,
+          "clip": "Animation",
+          "time": 0.22,
+          "yaw": 328,
+          "pitch": 9
+        },
+        {
+          "n": 6,
+          "clip": "Animation",
+          "time": 1.46,
+          "yaw": 105,
+          "pitch": 46
+        },
+        {
+          "n": 7,
+          "clip": "Animation",
+          "time": 0.69,
+          "yaw": 243,
+          "pitch": -44
+        },
+        {
+          "n": 8,
+          "clip": "Animation",
+          "time": 1.93,
+          "yaw": 20,
+          "pitch": -6
+        }
+      ],
+      "mindHits": 6,
+      "mindCount": 6,
+      "mindWrong": [],
+      "extra": 72,
+      "dim": 60,
+      "previous": 20,
+      "portrait": {
+        "hits": 19,
+        "wrong": []
+      },
+      "oldPortrait": {
+        "hits": 19,
+        "wrong": []
+      }
+    }
+  ],
+  "negativeCount": 50,
+  "falseHits": 0
+}
