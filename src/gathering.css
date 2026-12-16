@@ -1,0 +1,39 @@
+.scan-motes {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  transition: left .18s ease-out, top .18s ease-out;
+  --reach: 1;
+  --turn: -38deg;
+  --light: 0;
+}
+.scan-motes i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff8ce;
+  box-shadow: 0 0 4px #ffc046, 0 0 10px 2px #ffac32ad;
+  transform: rotate(calc(var(--a) + var(--turn))) translateX(calc(var(--radius) * var(--d) * var(--reach)));
+  opacity: var(--light);
+  transition: transform .32s ease-in-out var(--delay), opacity .22s ease-out var(--delay);
+}
+.scan-motes i:nth-child(5n)::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: #fff4af;
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+}
+.scan-motes[data-stage="1"] { --reach: .72; --turn: -12deg; --light: .58; }
+.scan-motes[data-stage="2"] { --reach: .47; --turn: 12deg; --light: .85; }
+.scan-motes[data-stage="3"] { --reach: .24; --turn: 42deg; --light: 1; }
+.scan-motes.scattered { --reach: 1.25; --turn: 70deg; --light: 0; }
+.scan-motes.collected { --reach: 0; --turn: 82deg; --light: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .scan-motes { transition: none; }
+  .scan-motes i {
+    transform: rotate(var(--a)) translateX(calc(var(--radius) * .85));
+    transition: opacity .16s;
+  }
+}

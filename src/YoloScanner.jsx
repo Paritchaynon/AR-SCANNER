@@ -1,3 +1,5 @@
+import {createGathering} from './gathering';
+import './gathering.css';
 import { useEffect, useRef, useState } from 'react';
 import ScannerWorker from './yolo.worker.js?worker';
 import mjs from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url';
@@ -29,6 +31,7 @@ function DebugBox({ box, confirmed }) {
 }
 
 export default function YoloScanner({ video, locked, onDetect, boxesOnly = false }) {
+  const layer = useRef(null);
   const showBoxes = useRef(false);
   useEffect(() => {
     showBoxes.current = boxesOnly;
@@ -36,17 +39,20 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
   }, [boxesOnly]);
   const [reading, report] = useState({ status:'กำลังโหลด', boxes:[] });
   useEffect(() => {
+    const motes = createGathering(layer.current);
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = SIZE;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     let worker, timer, streak, frame, lastTime = -1, generation = 0, sentGeneration, clearTimer;
     function reset() {
+      motes.release(locked.current);
       generation++;
       onDetect.current?.(null);
       streak = null;
       if (debug || showBoxes.current) report(null);
     }
     function stop() {
+      motes.dispose();
       clearTimeout(timer);
       clearTimeout(clearTimer);
       worker?.terminate();
@@ -63,6 +69,7 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
     }
     function scan() {
       if (locked.current) {
+        motes.release(true);
         streak = null;
         return next();
       }
@@ -104,7 +111,10 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
           clearTimer = setTimeout(()=>report(null),matched ? 900 : 1500);
         }
         onDetect.current?.(matched ? targets[best.index] : null, best?.score);
-        if (locked.current) streak = null;
+        if (locked.current) {
+          motes.release(true);
+          streak = null;
+        } else if (gate !== 'mind') motes.update(streak);
         next();
       };
       worker.postMessage({
@@ -117,13 +127,15 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
     return stop;
   }, [video, locked, onDetect]);
 
-  if ((!debug && !boxesOnly) || !reading) return null;
-  return <div style={{position:'fixed',inset:0,zIndex:9999,pointerEvents:'none'}}>
+  return <>
+    <div ref={layer} aria-hidden="true" style={{pointerEvents:'none'}} />
+    {(debug || boxesOnly) && reading && <div style={{position:'fixed',inset:0,zIndex:9999,pointerEvents:'none'}}>
     {debug && <output style={{position:'absolute',top:'10%',left:'50%',transform:'translateX(-50%)',
       background:'#201821ed',color:'#ffdf99',padding:'7px 12px',borderRadius:12,textAlign:'center',
       fontSize:13,width:'max-content',maxWidth:'95%'}}>
       YOLO · {reading.status}<br/>กรอบ ≥ {percent(DISPLAY)} · เปิด ≥ {percent(THRESHOLD)} × {REQUIRED} ครั้ง
     </output>}
     {reading.boxes.map((box,i)=><DebugBox key={i} box={box} confirmed={i===0 && reading.matched} />)}
-  </div>;
+    </div>}
+  </>;
 }
