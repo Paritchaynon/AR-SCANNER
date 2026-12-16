@@ -1,5 +1,6 @@
+import {listenForDevMode} from './devGesture';
 import {createScanDecision} from './scanDecision';
-import { gate, traceScan } from './scanDebug';
+import { debug, gate, traceScan } from './scanDebug';
 import YoloScanner from './YoloScanner';
 import { enterCollection } from './components/collectionNavigation';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -80,6 +81,7 @@ function App({ simulation = false }) {
   const [captureOrigin, setCaptureOrigin] = useState(null);
   const captureStage = useRef(null);
   const scene = useRef(null);
+  const [devMode, setDevMode] = useState(false);
   const [cameraVideo, setCameraVideo] = useState(null);
   const [showCharacterModal, setShowCharacterModal] = useState(false);
   const targetRefs = useRef([]);
@@ -91,6 +93,11 @@ function App({ simulation = false }) {
     const newLang = i18n.language === 'en' ? 'th' : 'en';
     i18n.changeLanguage(newLang);
   };
+
+  const canInspect = !arEffectTargetId && !showCharacterModal && !simulation && !debug;
+  useEffect(() => {
+    if (canInspect && !devMode) return listenForDevMode(window, () => setDevMode(true));
+  }, [canInspect, devMode]);
 
   const handleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -252,6 +259,16 @@ function App({ simulation = false }) {
   return (
     <div className="app-container">
       
+      {devMode && canInspect && (
+        <div style={{position:'fixed',top:'calc(env(safe-area-inset-top, 0px) + 64px)',left:'50%',transform:'translateX(-50%)',zIndex:10001,
+          display:'flex',alignItems:'center',gap:12,whiteSpace:'nowrap',padding:'0 4px 0 14px',background:'#551622ed',color:'#ffe2a1',border:'1px solid #dbb46a',borderRadius:28,fontSize:14,pointerEvents:'auto'}}>
+          <span role="status">{i18n.language.startsWith('th') ? 'เข้า Dev mode แล้ว' : 'Dev mode on'}</span>
+          <button type="button" onClick={() => setDevMode(false)}
+            style={{font:'inherit',color:'inherit',background:'transparent',border:0,minHeight:44,minWidth:52,cursor:'pointer'}}>
+            × {i18n.language.startsWith('th') ? 'ปิด' : 'Close'}
+          </button>
+        </div>
+      )}
       {/* Intro Book Modal (Opens on launch, flips like a book to reveal app) */}
       <IntroBookModal 
         isOpen={showIntroModal} 
@@ -328,7 +345,7 @@ function App({ simulation = false }) {
         />
       )}
 
-      {cameraVideo && !scannerError && <YoloScanner video={cameraVideo} locked={detectionLocked} onDetect={onDetect} />}
+      {cameraVideo && !scannerError && <YoloScanner boxesOnly={devMode && canInspect} video={cameraVideo} locked={detectionLocked} onDetect={onDetect} />}
 
       {/* AR Scene with Multi-target Support & 2D Hologram in 3D space */}
       {scannerError && <div className="scanner-recovery" role="alert">

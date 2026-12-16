@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ScannerWorker from './yolo.worker.js?worker';
 import mjs from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url';
 import wasm from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm?url';
@@ -28,7 +28,12 @@ function DebugBox({ box, confirmed }) {
   </>;
 }
 
-export default function YoloScanner({ video, locked, onDetect }) {
+export default function YoloScanner({ video, locked, onDetect, boxesOnly = false }) {
+  const showBoxes = useRef(false);
+  useEffect(() => {
+    showBoxes.current = boxesOnly;
+    if (!boxesOnly && !debug) report(null);
+  }, [boxesOnly]);
   const [reading, report] = useState({ status:'กำลังโหลด', boxes:[] });
   useEffect(() => {
     const canvas = document.createElement('canvas');
@@ -39,7 +44,7 @@ export default function YoloScanner({ video, locked, onDetect }) {
       generation++;
       onDetect.current?.(null);
       streak = null;
-      if (debug) report(null);
+      if (debug || showBoxes.current) report(null);
     }
     function stop() {
       clearTimeout(timer);
@@ -91,7 +96,7 @@ export default function YoloScanner({ video, locked, onDetect }) {
         const best = boxes[0];
         streak = advance(streak, best);
         const matched = streak?.hits >= REQUIRED;
-        if (debug) {
+        if (debug || showBoxes.current) {
           const status = !best ? 'ยังไม่พบตัวละคร' : matched ? (gate==='both'?'กำลังเทียบกับ MindAR':'YOLO ผ่านเกณฑ์') :
             streak ? 'กำลังยืนยัน '+streak.hits+'/'+REQUIRED : 'ยังไม่ถึงเกณฑ์';
           report({boxes,status,matched});
@@ -112,13 +117,13 @@ export default function YoloScanner({ video, locked, onDetect }) {
     return stop;
   }, [video, locked, onDetect]);
 
-  if (!debug || !reading) return null;
+  if ((!debug && !boxesOnly) || !reading) return null;
   return <div style={{position:'fixed',inset:0,zIndex:9999,pointerEvents:'none'}}>
-    <output style={{position:'absolute',top:'10%',left:'50%',transform:'translateX(-50%)',
+    {debug && <output style={{position:'absolute',top:'10%',left:'50%',transform:'translateX(-50%)',
       background:'#201821ed',color:'#ffdf99',padding:'7px 12px',borderRadius:12,textAlign:'center',
       fontSize:13,width:'max-content',maxWidth:'95%'}}>
       YOLO · {reading.status}<br/>กรอบ ≥ {percent(DISPLAY)} · เปิด ≥ {percent(THRESHOLD)} × {REQUIRED} ครั้ง
-    </output>
+    </output>}
     {reading.boxes.map((box,i)=><DebugBox key={i} box={box} confirmed={i===0 && reading.matched} />)}
   </div>;
 }

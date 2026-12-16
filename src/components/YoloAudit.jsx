@@ -80,6 +80,7 @@ export default function YoloAudit({ id }) {
     <button type="button" onClick={()=>verifyFile(row)}>ตรวจไฟล์ GLB ปัจจุบัน</button>
     <small role="status">{checks[view]}</small>
     <p>ภาพจาก GLB {row.still+row.moving} ภาพ · ภาพขาวดำเสริม {row.extra || 0} ภาพ{row.dim ? ' · ฉากแสงน้อยเพิ่ม '+row.dim+' ภาพ' : ''}</p>
+    {row.figurePhotos && <p>ปรับ YOLO ด้วยภาพฟิกเกอร์จริง {row.figurePhotos} มุม สร้างตัวอย่างฝึก {row.figureSamples} ภาพ</p>}
     {row.portrait && <p>จำลองกล้องแนวตั้ง · ทายถูก {row.oldPortrait.hits} → {row.portrait.hits} จาก 20 ภาพ
       <br/>ทายผิดเป็นรวงคำ {row.oldPortrait.wrong.filter(i=>i===1).length} → {row.portrait.wrong.filter(i=>i===1).length} ภาพ</p>}
     <p>หมุนรอบตัว · มุมก้มเงย {row.minPitch}° ถึง {row.maxPitch}°</p>
