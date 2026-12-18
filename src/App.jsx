@@ -50,6 +50,13 @@ const motes = Array.from({ length: 32 }, (_, i) => {
   };
 });
 
+function screenOrigin(point, stage) {
+  if (!stage) return {};
+  const b = stage.getBoundingClientRect();
+  return {'--origin-x': (point.x-b.left-b.width/2)+'px',
+          '--origin-y': (point.y-b.top-b.height/2)+'px'};
+}
+
 function projectedOrigin(anchor, stage) {
   const { canvas, camera } = anchor.sceneEl;
   if (!canvas || !camera || !stage || !anchor.object3D.visible) return null;
@@ -77,6 +84,7 @@ function App({ simulation = false }) {
   // States to manage the AR scan & hologram particle flow
   const [isTracking, setIsTracking] = useState(false);
   const [activeTarget, setActiveTarget] = useState(null);
+  const [screenPoint, setScreenPoint] = useState(null);
   const [arEffectTargetId, setArEffectTargetId] = useState(null);
   const [captureOrigin, setCaptureOrigin] = useState(null);
   const captureStage = useRef(null);
@@ -129,14 +137,16 @@ function App({ simulation = false }) {
   useEffect(() => {
     if (!hasStartedApp) return;
     // Both detectors share the same lock, reveal animation and character data.
-    const reveal = (target, source, origin) => {
+    const reveal = (target, source, origin, box) => {
       if (document.hidden || detectionLocked.current) return;
       detectionLocked.current = true;
       traceScan('opened', source+' · '+target.data.name+' ('+target.id+')');
       setIsTracking(true);
       setActiveTarget({ ...target.data, id: target.id });
+      const point = box ? {x:(box.left+box.right)/2, y:(box.top+box.bottom)/2} : null;
+      setScreenPoint(point);
       setArEffectTargetId(target.id);
-      revealTimer.current = setTimeout(() => setCaptureOrigin(origin?.() || {}), 900);
+      revealTimer.current = setTimeout(() => setCaptureOrigin(point ? screenOrigin(point,captureStage.current) : origin?.() || {}), 900);
     };
     const decision = createScanDecision({
       mode:gate, open:reveal, notify:message=>traceScan('conflict', message)
@@ -363,7 +373,10 @@ function App({ simulation = false }) {
         >
 
 
-          <a-camera wasd-controls="enabled: false" position="0 0 0" look-controls="enabled: false"></a-camera>
+          <a-camera wasd-controls="enabled: false" position="0 0 0" look-controls="enabled: false">
+            {arEffectTargetId && screenPoint && <a-entity
+              guardian-field={`screen: true; x: ${screenPoint.x}; y: ${screenPoint.y}; capturing: ${!!captureOrigin}`} />}
+          </a-camera>
 
           {anchors.map((target, idx) => (
             <a-entity 
@@ -373,7 +386,7 @@ function App({ simulation = false }) {
               mindar-image-target={simulation ? undefined : `targetIndex: ${target.scanIndex}`}
               ref={el => targetRefs.current[idx] = el}
             >
-              {arEffectTargetId === target.id && <a-entity guardian-field={captureOrigin ? "capturing: true" : "capturing: false"} />}
+              {!screenPoint && arEffectTargetId === target.id && <a-entity guardian-field={captureOrigin ? "capturing: true" : "capturing: false"} />}
             </a-entity>
           ))}
         </a-scene>

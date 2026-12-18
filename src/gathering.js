@@ -16,7 +16,7 @@ export function createGathering(layer) {
     }, 420);
     fades.add(timer);
   }
-  function update(box) {
+  function update(box, processingMs) {
     if (!box || box.hits === 1) release();
     if (!box) return;
     const x = (box.left + box.right)/2;
@@ -43,10 +43,14 @@ export function createGathering(layer) {
     active.style.top = y+'px';
     active.style.setProperty('--radius',radius+'px');
     active.dataset.stage = String(Math.min(REQUIRED,box.hits));
-    clearTimeout(expiry);
-    expiry = setTimeout(() => release(),1100);
+    extend(processingMs);
   }
-  return {update,release,dispose(){
+  function extend(processingMs=0) {
+    if (!active) return;
+    clearTimeout(expiry);
+    expiry = setTimeout(() => release(), Math.min(3250, Math.max(1100, processingMs+700)));
+  }
+  return {update,extend,release,dispose(){
     clearTimeout(expiry);
     fades.forEach(clearTimeout);
     fades.clear();

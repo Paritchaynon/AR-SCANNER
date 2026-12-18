@@ -43,7 +43,7 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = SIZE;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    let worker, timer, streak, frame, lastTime = -1, generation = 0, sentGeneration, clearTimer;
+    let sentAt, worker, timer, streak, frame, lastTime = -1, generation = 0, sentGeneration, clearTimer;
     function reset() {
       motes.release(locked.current);
       generation++;
@@ -79,10 +79,11 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
         return next();
       }
       if (video.currentTime === lastTime) {
-        if (streak && performance.now()-streak.lastSeen>850) reset();
+        if (streak && performance.now()-streak.lastSeen>850+(streak.heldCredit ?? 0)) reset();
         return next();
       }
       try {
+        sentAt = performance.now();
         lastTime = video.currentTime;
         frame.draw(ctx,video);
         const pixels = ctx.getImageData(0, 0, SIZE, SIZE).data;
@@ -104,7 +105,13 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
         }
         if (debug) traceScan('scores', data.scores.map(s=>({id:ids[s.index],score:s.score})));
         const boxes = data.boxes.filter(box=>targets[box.index]).map(frame.project).filter(Boolean);
-        streak = trackFrame(streak, boxes, performance.now());
+        const now = performance.now();
+        const processingMs = now - sentAt;
+        if (processingMs > 3000 || video.paused) {
+          reset();
+          return next();
+        }
+        streak = trackFrame(streak, boxes, now, processingMs);
         const best = streak?.box ?? boxes[0];
         const matched = !!streak?.confirmed;
         if (debug || showBoxes.current) {
@@ -115,12 +122,15 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
           clearTimer = setTimeout(()=>report(null),matched ? 900 : 1500);
         }
         // Pause both the comparison and the particles until fresh evidence arrives.
-        if (streak?.held) return next();
-        onDetect.current?.(matched ? targets[best.index] : null, best?.score);
+        if (streak?.held) {
+          motes.extend(processingMs);
+          return next();
+        }
+        onDetect.current?.(matched ? targets[best.index] : null, best?.score, matched && streak.hits > REQUIRED, matched ? best : null);
         if (locked.current) {
           motes.release(true);
           streak = null;
-        } else if (gate !== 'mind') motes.update(streak);
+        } else if (gate !== 'mind') motes.update(streak, processingMs);
         next();
       };
       worker.postMessage({

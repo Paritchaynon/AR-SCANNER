@@ -69,15 +69,18 @@ export function advance(prev, box) {
 }
 
 // Preserve one missed sample without treating it as a fresh detection.
-export function trackFrame(previous, boxes, now) {
-  const prev = previous && now-previous.lastSeen <= 850 ? previous : null;
+export function trackFrame(previous, boxes, now, processingMs=0) {
+  // Credit only time spent waiting for inference, never a paused camera.
+  const credit = Math.min(2400, Math.max(0, processingMs-150));
+  const allowance = credit + (previous?.heldCredit ?? 0);
+  const prev = previous && now-previous.lastSeen <= 850 + allowance ? previous : null;
   const best = boxes[0];
   const nearby = prev && boxes.find(b => b.index===prev.index && overlap(prev,b)>=.25);
   const box = nearby && nearby.score>=THRESHOLD && best.score-nearby.score<=.05 ? nearby : best;
   const hit = advance(prev,box);
   if (!hit) {
-    if (!prev || prev.held || (box && !nearby) || now-prev.lastSeen>550) return null;
-    return {...prev,held:true,confirmed:false};
+    if (!prev || prev.held || (box && !nearby) || now-prev.lastSeen>550+credit) return null;
+    return {...prev,heldCredit:credit,held:true,confirmed:false};
   }
   return {...hit,lastSeen:now,held:false,confirmed:hit.hits>=REQUIRED,box};
 }

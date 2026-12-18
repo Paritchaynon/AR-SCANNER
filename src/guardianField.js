@@ -1,4 +1,5 @@
 import 'aframe';
+import {placeLantern} from './placeLantern.js';
 
 const { THREE } = window.AFRAME;
 
@@ -29,7 +30,7 @@ window.AFRAME.registerComponent('gltf-autoplay', {
 });
 
 window.AFRAME.registerComponent('guardian-field', {
-  schema: { capturing: { default: false } },
+  schema: { capturing: { default: false }, screen: {default:false}, x:{default:0}, y:{default:0} },
   init() {
     this.lantern = new THREE.Group();
     const bamboo = [];
@@ -73,6 +74,14 @@ window.AFRAME.registerComponent('guardian-field', {
     this.el.setObject3D('lantern', this.lantern);
   },
   tick(_, delta) {
+    if (this.data.screen && !this.placed) {
+      const {camera, canvas} = this.el.sceneEl;
+      const view = canvas?.getBoundingClientRect();
+      if (!camera || !view?.width || !view.height) return;
+      const {position,scale} = this.el.object3D;
+      placeLantern(position,scale,camera.projectionMatrix.elements,view,this.data);
+      this.placed = true;
+    }
     this.age += delta || 0;
     const growth = 1 - (1 - Math.min(1, this.age / 360)) ** 3;
     if (this.data.capturing) this.fade = Math.min(1, this.fade + delta / 240);

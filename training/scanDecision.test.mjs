@@ -59,3 +59,38 @@ test('isolated diagnostic modes retain their independent results',()=>{
     assert.deepEqual(s.results.map(x=>x[0]),id?[id]:[]);
   }
 });
+
+import {trackFrame, REQUIRED} from '../src/yolo.js';
+const box={index:0,left:0,right:100,top:0,bottom:100,score:.91};
+test('slow inference with one miss reaches the combined information gate',()=>{
+  for(const ms of [750,1300,2400]){
+    const s=setup();
+    let prev, now=0;
+    for(const boxes of [[box],[],[box],[box],[box]]){
+      assert.equal(s.results.length,0);
+      now+=ms+220;
+      s.tick(ms+220);
+      prev=trackFrame(prev,boxes,now,ms);
+      if(!prev?.held)s.yolo(prev?.confirmed?botan:null,box.score,prev?.hits>REQUIRED);
+    }
+    assert.deepEqual(s.results.map(x=>x[0]),[botan.id]);
+  }
+});
+test('camera stalls and repeat misses still reset slow tracking',()=>{
+  const first=trackFrame(null,[box],0,1200);
+  assert.equal(trackFrame(first,[box],2600,1200).hits,1);
+  const pause=trackFrame(first,[],1420,1200);
+  assert.equal(trackFrame(pause,[],2840,1200),null);
+  assert.equal(trackFrame(pause,[{...box,index:1}],2840,1200).hits,1);
+});
+
+test('YOLO passes the latest screen box to the lantern in every opening path',()=>{
+  for(const mode of ['yolo','both','agree']){
+    let opened,t=0;
+    const s=createScanDecision({mode:mode==='agree'?'both':mode,open:(...args)=>opened=args,now:()=>t});
+    if(mode==='agree')s.found(botan);
+    if(mode==='both'){s.yolo(botan,.9,false,{...box,left:30});t=600;}
+    s.yolo(botan,.92,true,box);
+    assert.equal(opened[3],box);
+  }
+});
