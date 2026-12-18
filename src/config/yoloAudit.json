@@ -1,5 +1,5 @@
 {
-  "sha256": "a4da422d1c768db6510903419403dcddfbc119f2647b343d99a0449d1662b215",
+  "sha256": "692aa8431fb0df0a424b688f88d016b14b0f3791d343ec2386ae0deef08a808b",
   "rows": [
     {
       "index": 0,
@@ -175,7 +175,7 @@
           "pitch": -6
         }
       ],
-      "mindHits": 72,
+      "mindHits": 73,
       "mindCount": 78,
       "mindWrong": [],
       "extra": 72,
@@ -189,6 +189,8 @@
         "hits": 18,
         "wrong": []
       },
+      "signPhotos": 1,
+      "signSamples": 172,
       "ledPhotos": 1,
       "ledSamples": 95
     },
@@ -370,7 +372,9 @@
       "oldPortrait": {
         "hits": 20,
         "wrong": []
-      }
+      },
+      "saPhotos": 1,
+      "saSamples": 196
     },
     {
       "index": 4,
@@ -446,9 +450,11 @@
           "pitch": -6
         }
       ],
-      "mindHits": 2,
+      "mindHits": 1,
       "mindCount": 4,
-      "mindWrong": [],
+      "mindWrong": [
+        1
+      ],
       "extra": 0,
       "dim": 60,
       "previous": 20,
@@ -546,7 +552,7 @@
         "wrong": []
       },
       "oldPortrait": {
-        "hits": 15,
+        "hits": 16,
         "wrong": []
       },
       "vinylPhotos": 1,

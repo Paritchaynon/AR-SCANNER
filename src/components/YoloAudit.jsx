@@ -81,6 +81,8 @@ export default function YoloAudit({ id }) {
     <small role="status">{checks[view]}</small>
     <p>ภาพจาก GLB {row.still+row.moving} ภาพ · ภาพขาวดำเสริม {row.extra || 0} ภาพ{row.dim ? ' · ฉากแสงน้อยเพิ่ม '+row.dim+' ภาพ' : ''}</p>
     {row.vinylPhotos && <p>ปรับการตรวจบินคำระยะไกลจากภาพป้ายไวนิล {row.vinylPhotos} ภาพ สร้างตัวอย่างฝึก {row.vinylSamples} ภาพ</p>}
+    {row.saPhotos && <p>ปรับการตรวจสาคำจากป้ายไวนิล {row.saPhotos} ภาพ สร้างตัวอย่างฝึก {row.saSamples} ภาพ</p>}
+    {row.signPhotos && <p>ปรับการตรวจรวงคำจากป้ายไวนิล {row.signPhotos} ภาพ สร้างตัวอย่างฝึก {row.signSamples} ภาพ</p>}
     {row.ledPhotos && <p>ปรับการแยกรวงคำกับ Botan จากภาพจอ LED {row.ledPhotos} ภาพ สร้างตัวอย่างฝึก {row.ledSamples} ภาพ</p>}
     {row.figurePhotos && <p>ปรับ YOLO ด้วยภาพฟิกเกอร์จริง {row.figurePhotos} มุม สร้างตัวอย่างฝึก {row.figureSamples} ภาพ</p>}
     {row.portrait && <p>จำลองกล้องแนวตั้ง · ทายถูก {row.oldPortrait.hits} → {row.portrait.hits} จาก 20 ภาพ
