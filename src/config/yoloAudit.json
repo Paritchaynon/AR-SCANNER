@@ -1,5 +1,5 @@
 {
-  "sha256": "f7a4bbd05af861a80752f7382d9035e5e5091684833d0d400ee1e6695454a9cd",
+  "sha256": "a4da422d1c768db6510903419403dcddfbc119f2647b343d99a0449d1662b215",
   "rows": [
     {
       "index": 0,
@@ -91,7 +91,7 @@
         "wrong": []
       },
       "oldPortrait": {
-        "hits": 18,
+        "hits": 20,
         "wrong": []
       },
       "figurePhotos": 3,
@@ -175,20 +175,22 @@
           "pitch": -6
         }
       ],
-      "mindHits": 66,
+      "mindHits": 72,
       "mindCount": 78,
       "mindWrong": [],
       "extra": 72,
       "dim": 260,
       "previous": 18,
       "portrait": {
-        "hits": 16,
+        "hits": 18,
         "wrong": []
       },
       "oldPortrait": {
         "hits": 18,
         "wrong": []
-      }
+      },
+      "ledPhotos": 1,
+      "ledSamples": 95
     },
     {
       "index": 2,
@@ -268,7 +270,7 @@
       "mindWrong": [],
       "extra": 0,
       "dim": 60,
-      "previous": 20,
+      "previous": 19,
       "portrait": {
         "hits": 17,
         "wrong": [
@@ -276,7 +278,7 @@
         ]
       },
       "oldPortrait": {
-        "hits": 18,
+        "hits": 17,
         "wrong": [
           3
         ]
@@ -538,15 +540,17 @@
       "mindWrong": [],
       "extra": 72,
       "dim": 60,
-      "previous": 19,
+      "previous": 18,
       "portrait": {
-        "hits": 15,
+        "hits": 16,
         "wrong": []
       },
       "oldPortrait": {
-        "hits": 16,
+        "hits": 15,
         "wrong": []
-      }
+      },
+      "vinylPhotos": 1,
+      "vinylSamples": 137
     },
     {
       "index": 6,
@@ -714,13 +718,13 @@
       "mindWrong": [],
       "extra": 72,
       "dim": 60,
-      "previous": 20,
+      "previous": 19,
       "portrait": {
         "hits": 18,
         "wrong": []
       },
       "oldPortrait": {
-        "hits": 16,
+        "hits": 18,
         "wrong": []
       }
     },
@@ -883,7 +887,9 @@
       ],
       "mindHits": 3,
       "mindCount": 8,
-      "mindWrong": [],
+      "mindWrong": [
+        1
+      ],
       "extra": 69,
       "dim": 60,
       "previous": 19,
@@ -892,7 +898,7 @@
         "wrong": []
       },
       "oldPortrait": {
-        "hits": 17,
+        "hits": 16,
         "wrong": []
       }
     },
@@ -980,7 +986,7 @@
         "wrong": []
       },
       "oldPortrait": {
-        "hits": 19,
+        "hits": 18,
         "wrong": []
       }
     }

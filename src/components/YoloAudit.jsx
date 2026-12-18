@@ -62,7 +62,7 @@ export default function YoloAudit({ id }) {
   const linked=targetFor(view)?.data.modelFile===row.model;
   return <details className="yolo-audit" open>
     <summary>ตรวจข้อมูล YOLO · {audit.rows.length} ตัว</summary>
-    <p>โมเดล {audit.sha256.slice(0,12)} · เปิดเมื่อคะแนน ≥ {pct(THRESHOLD)} ต่อเนื่อง {REQUIRED} ครั้ง</p>
+    <p>โมเดล {audit.sha256.slice(0,12)} · เปิดเมื่อคะแนน ≥ {pct(THRESHOLD)} ครบ {REQUIRED} ครั้ง · พลาดได้ 1 รอบติดกัน</p>
     <p>ภาพเรนเดอร์ผ่านเกณฑ์ {sum('hits')} / {audit.rows.length*20} · ภาพทั่วไปผ่านผิด {audit.falseHits} / {audit.negativeCount}</p>
     <p>ภาพทดสอบแยกจากภาพเทรน ตัวเลขคือจำนวนภาพที่ผ่านเกณฑ์และกรอบตรง จาก 20 ภาพต่อตัว</p>
     <div className="audit-table"><table>
@@ -80,6 +80,8 @@ export default function YoloAudit({ id }) {
     <button type="button" onClick={()=>verifyFile(row)}>ตรวจไฟล์ GLB ปัจจุบัน</button>
     <small role="status">{checks[view]}</small>
     <p>ภาพจาก GLB {row.still+row.moving} ภาพ · ภาพขาวดำเสริม {row.extra || 0} ภาพ{row.dim ? ' · ฉากแสงน้อยเพิ่ม '+row.dim+' ภาพ' : ''}</p>
+    {row.vinylPhotos && <p>ปรับการตรวจบินคำระยะไกลจากภาพป้ายไวนิล {row.vinylPhotos} ภาพ สร้างตัวอย่างฝึก {row.vinylSamples} ภาพ</p>}
+    {row.ledPhotos && <p>ปรับการแยกรวงคำกับ Botan จากภาพจอ LED {row.ledPhotos} ภาพ สร้างตัวอย่างฝึก {row.ledSamples} ภาพ</p>}
     {row.figurePhotos && <p>ปรับ YOLO ด้วยภาพฟิกเกอร์จริง {row.figurePhotos} มุม สร้างตัวอย่างฝึก {row.figureSamples} ภาพ</p>}
     {row.portrait && <p>จำลองกล้องแนวตั้ง · ทายถูก {row.oldPortrait.hits} → {row.portrait.hits} จาก 20 ภาพ
       <br/>ทายผิดเป็นรวงคำ {row.oldPortrait.wrong.filter(i=>i===1).length} → {row.portrait.wrong.filter(i=>i===1).length} ภาพ</p>}

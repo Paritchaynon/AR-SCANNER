@@ -6,7 +6,7 @@ import mjs from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs
 import wasm from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm?url';
 import classes from './config/yoloClasses.json';
 import { targetsConfig } from './config/targetsConfig';
-import { SIZE, DISPLAY, THRESHOLD, REQUIRED, advance, cameraFrame } from './yolo';
+import { SIZE, DISPLAY, THRESHOLD, REQUIRED, trackFrame, cameraFrame } from './yolo';
 
 import {debug, gate, traceScan} from './scanDebug';
 import {sha256 as modelHash} from './config/yoloAudit.json';
@@ -74,8 +74,12 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
         return next();
       }
       frame = cameraFrame(video.getBoundingClientRect(),video.parentElement.getBoundingClientRect());
-      if (!frame || document.hidden || video.paused || video.readyState < 2 || video.currentTime === lastTime) {
+      if (!frame || document.hidden || video.paused || video.readyState < 2) {
         reset();
+        return next();
+      }
+      if (video.currentTime === lastTime) {
+        if (streak && performance.now()-streak.lastSeen>850) reset();
         return next();
       }
       try {
@@ -100,16 +104,18 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
         }
         if (debug) traceScan('scores', data.scores.map(s=>({id:ids[s.index],score:s.score})));
         const boxes = data.boxes.filter(box=>targets[box.index]).map(frame.project).filter(Boolean);
-        const best = boxes[0];
-        streak = advance(streak, best);
-        const matched = streak?.hits >= REQUIRED;
+        streak = trackFrame(streak, boxes, performance.now());
+        const best = streak?.box ?? boxes[0];
+        const matched = !!streak?.confirmed;
         if (debug || showBoxes.current) {
-          const status = !best ? 'ยังไม่พบตัวละคร' : matched ? (gate==='both'?'กำลังเทียบกับ MindAR':'YOLO ผ่านเกณฑ์') :
+          const status = streak?.held ? 'รอจับตัวเดิมอีกครั้ง' : !best ? 'ยังไม่พบตัวละคร' : matched ? (gate==='both'?'กำลังเทียบกับ MindAR':'YOLO ผ่านเกณฑ์') :
             streak ? 'กำลังยืนยัน '+streak.hits+'/'+REQUIRED : 'ยังไม่ถึงเกณฑ์';
-          report({boxes,status,matched});
+          report({boxes,status,matched:matched ? best : null});
           clearTimeout(clearTimer);
           clearTimer = setTimeout(()=>report(null),matched ? 900 : 1500);
         }
+        // Pause both the comparison and the particles until fresh evidence arrives.
+        if (streak?.held) return next();
         onDetect.current?.(matched ? targets[best.index] : null, best?.score);
         if (locked.current) {
           motes.release(true);
@@ -135,7 +141,7 @@ export default function YoloScanner({ video, locked, onDetect, boxesOnly = false
       fontSize:13,width:'max-content',maxWidth:'95%'}}>
       YOLO · {reading.status}<br/>กรอบ ≥ {percent(DISPLAY)} · เปิด ≥ {percent(THRESHOLD)} × {REQUIRED} ครั้ง
     </output>}
-    {reading.boxes.map((box,i)=><DebugBox key={i} box={box} confirmed={i===0 && reading.matched} />)}
+    {reading.boxes.map((box,i)=><DebugBox key={i} box={box} confirmed={box===reading.matched} />)}
     </div>}
   </>;
 }
